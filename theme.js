@@ -1,6 +1,6 @@
 document.addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "t" || e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.isComposing || e.defaultPrevented) return;
-    if (e.target.isContentEditable || e.target.closest?.("input, textarea, select, [role=textbox]")) return;
+    if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role=textbox]')) return;
     const root = document.documentElement;
     const current = root.style.colorScheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     root.style.colorScheme = current === "dark" ? "light" : "dark";
