@@ -1,0 +1,685 @@
+:root {
+    --accent: light-dark(#9e2838, #dc7887);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.comparison,
+.figure {
+    margin: 3rem 0;
+}
+
+.comparison {
+    --comparison-diff: 0;
+    --comparison-shape: light-dark(#e3e2df, #3e3c38);
+    --comparison-screen: light-dark(#e3e2df, #3e3c38);
+    --comparison-app: light-dark(#a4a29c, #a0998e);
+    --comparison-dock: light-dark(#ceccc7, #58544e);
+}
+
+.comparison-stage {
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.comparison-stage > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 648 / 456;
+}
+
+.comparison-stage > svg:focus {
+    outline: none;
+}
+
+.comparison-stage[data-keyboard-focus] > svg:focus-visible {
+    outline: 1px solid var(--underline);
+    outline-offset: 4px;
+}
+
+.comparison-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(8rem, 26vw, 10rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+}
+
+.comparison-lens-glass {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--underline);
+    border-radius: 50%;
+    background: var(--bg);
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.comparison-lens[data-active] .comparison-lens-glass {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.comparison-lens canvas {
+    display: block;
+    max-width: none;
+    transform-origin: 0 0;
+}
+
+.comparison-lens[data-moving],
+.comparison-lens[data-moving] canvas {
+    transition: transform 220ms var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comparison-lens-glass {
+        transform: none;
+        transition: opacity 160ms var(--ease-out);
+    }
+
+    .comparison-lens[data-moving],
+    .comparison-lens[data-moving] canvas {
+        transition: none;
+    }
+}
+
+.comparison-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.comparison-action {
+    position: relative;
+}
+
+.compare {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.625rem 0.5rem 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .compare:hover {
+        --compare-fill: var(--hover);
+    }
+}
+
+.compare:active {
+    --compare-fill: var(--hover);
+}
+
+.comparison-action:has(.compare:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.compare-label {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.compare-verb,
+.compare-object {
+    display: inline-block;
+    will-change: transform;
+}
+
+.compare-verb {
+    position: relative;
+}
+
+.compare-previous {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0;
+}
+
+.compare,
+.compare kbd,
+.compare > .compare-outline {
+    will-change: transform;
+}
+
+.compare-object {
+    white-space: pre;
+}
+
+.compare > .compare-outline {
+    fill: var(--compare-fill, var(--bg));
+    transform-origin: left center;
+    z-index: -1;
+}
+
+.compare {
+    isolation: isolate;
+}
+
+.compare-outline {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    fill: none;
+    stroke: var(--rail);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .compare:hover .compare-outline {
+        stroke: var(--underline);
+    }
+}
+
+.grid-minor,
+.grid-major {
+    fill: none;
+    stroke: var(--rail);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.grid-minor {
+    stroke-opacity: 0.5;
+}
+
+.grid-major {
+    stroke: var(--underline);
+    stroke-opacity: 0.35;
+}
+
+
+.compare kbd {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--hover);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+.compare-tooltip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.375rem 0.625rem;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.75rem;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.compare-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 0.5rem;
+}
+
+.comparison-action:not([data-shortcut-used]) .compare:not([data-tooltip-dismissed]):focus-visible + .compare-tooltip {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .comparison-action:not([data-shortcut-used]):hover .compare:not([data-tooltip-dismissed]) + .compare-tooltip {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transition: visibility 0s linear 200ms;
+    }
+}
+
+.comparison-action[data-shortcut-used] .compare-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comparison-action .compare {
+        transition: none;
+    }
+}
+
+.comparison-rounded {
+    fill: var(--accent);
+    opacity: var(--comparison-diff);
+}
+
+.comparison[data-comparing] {
+    --comparison-diff: 1;
+}
+
+:root:not(.js) .comparison {
+    display: none;
+}
+
+.figure > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.corner {
+    aspect-ratio: 320 / 200;
+}
+
+.figure path,
+.figure line,
+.figure rect {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+}
+
+.figure .outline {
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.figure .needle {
+    stroke: var(--accent);
+    stroke-opacity: 0.45;
+}
+
+.figure .area {
+    fill: var(--accent);
+    fill-opacity: 0.14;
+}
+
+.figure .tip {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.handle {
+    cursor: nesw-resize;
+    touch-action: none;
+    outline: none;
+}
+
+.handle .hit {
+    fill: transparent;
+}
+
+.handle .radius-bubble {
+    display: none;
+    pointer-events: none;
+}
+
+.handle.dragging .radius-bubble {
+    display: inline;
+}
+
+.radius-bubble rect {
+    fill: var(--text);
+    stroke: none;
+}
+
+.radius-bubble text {
+    fill: var(--bg);
+    font: 14px system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.handle .halo {
+    fill: var(--text);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease-out);
+}
+
+.handle .dot {
+    fill: var(--bg);
+    stroke: var(--text);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 160ms var(--ease-out), stroke 160ms var(--ease-out);
+}
+
+.handle.dragging .dot {
+    transform: scale(1.25);
+}
+
+.handle:focus-visible .dot {
+    stroke: var(--accent);
+}
+
+.handle.dragging .halo,
+.handle:focus-visible .halo {
+    opacity: 0.1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .handle:hover .halo {
+        opacity: 0.1;
+    }
+
+    .handle:hover .dot {
+        stroke: var(--accent);
+        transform: scale(1.25);
+        transition-duration: 240ms, 160ms;
+        transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), var(--ease-out);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .handle .dot,
+    .handle .halo {
+        transition: none;
+    }
+}
+
+.control {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-top: 1.25rem;
+}
+
+.smoothing-slider {
+    grid-column: 1 / -1;
+}
+
+.smoothing-slider .smoothing-marker {
+    position: absolute;
+    top: 0;
+    left: calc(60% - 0.1rem);
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.control output {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+:root:not(.js) .figure {
+    display: none;
+}
+
+input[type="range"] {
+    --c: var(--accent);
+    --p: 50%;
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input[type="range"]:focus {
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--c) var(--p), var(--rail) var(--p));
+}
+
+input[type="range"]::-moz-range-track {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--rail);
+}
+
+input[type="range"]::-moz-range-progress {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--c);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: calc(1px - 0.5rem);
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 0 var(--bg);
+    transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c);
+    transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+}
+
+input[type="range"]:active::-moz-range-thumb {
+    transform: scale(1.25);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c);
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c);
+}
+
+.inline {
+    padding: 0.16em 3px;
+    margin: -0.16em -3px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .inline:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+.inline:active,
+.inline:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.inline:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0;
+}
+
+.prompt {
+    position: relative;
+    margin: 0 0 1rem;
+    border-radius: 12px;
+    background: var(--hover);
+}
+
+.prompt pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font: 0.875rem/1.65 ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.js .prompt pre {
+    padding-right: 3.5rem;
+}
+
+.copy {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--rail);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--ease-out), color 160ms ease, border-color 160ms ease;
+}
+
+.copy::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+}
+
+.copy[hidden] {
+    display: none;
+}
+
+@media (hover: hover) {
+    .copy:hover {
+        border-color: var(--underline);
+        color: var(--text);
+    }
+}
+
+.copy:active {
+    transform: scale(0.94);
+}
+
+.copy:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+}
+
+.copy svg {
+    grid-area: 1 / 1;
+    width: 1rem;
+    height: 1rem;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.copy svg > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), filter 200ms var(--ease-out);
+}
+
+.icon-check,
+.copy[data-copied] .icon-copy {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(2px);
+}
+
+.copy[data-copied] {
+    color: var(--text);
+}
+
+.copy[data-copied] .icon-check {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .copy svg > * {
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+.figure .fade-stop {
+    stop-color: var(--bg);
+}
+
+.figure rect.fade {
+    stroke: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

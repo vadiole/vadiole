@@ -24,6 +24,9 @@ haptic tester for android
 [unicode](https://play.google.com/store/apps/details?id=vadiole.unicode)
 character and emoji explorer
 
+[squircle](/squircle)
+smooth corners for web and android
+
 Connections
 
 You can find my code on [github](https://github.com/vadiole), and write me at [xdmitree@gmail.com](mailto:xdmitree@gmail.com).
@@ -70,6 +73,45 @@ Here I collect personal websites I like and recommend. You might find great advi
 [shud.in](https://shud.in/)
 [stephango.com](https://stephango.com/)
 [tonsky.me](https://tonsky.me/)
+
+## squircle.html
+
+title: Dimitri / squircle
+description: Smooth rounded corners for the web, Jetpack Compose, and android views.
+og:title: Dimitri / squircle
+og:description: Smooth rounded corners for the web, Jetpack Compose, and android views.
+
+[Dimitri](/) / squircle
+
+Continuous curvature for rounded corners, same as [Figma](https://www.figma.com/blog/desperately-seeking-squircles) and [iOS](https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous) use.
+
+There are good libraries for it: [corne.rs](https://corne.rs), [squircle.js.org](https://squircle.js.org), [figma-squircle](https://github.com/phamfoo/figma-squircle) to name a few. The issue I have with all of them – there's no need for an entire library.
+
+I built 3 optimized single-file implementations for web (js), and android (view, compose). Here's a prompt I give to my agent:
+
+```
+Let's use squircles for rounded corners in this project.
+Pick and integrate an implementation from github.com/vadiole/squircle.
+```
+
+Copy prompt
+
+hide difference
+show difference
+
+A large squircle and a simplified phone home screen, with ordinary rounded corners behind the smoothed shapes for comparison.
+
+D
+
+press D to toggle
+
+Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.
+
+Smoothing
+
+ios
+
+Radius {value}
 
 ## photos.html
 

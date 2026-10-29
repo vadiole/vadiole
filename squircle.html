@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Smooth rounded corners for the web, Jetpack Compose, and android views.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1a18">
+    <meta property="og:title" content="Dimitri / squircle">
+    <meta property="og:description" content="Smooth rounded corners for the web, Jetpack Compose, and android views.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vadiole.me/squircle">
+    <title>Dimitri / squircle</title>
+    <link rel="canonical" href="https://vadiole.me/squircle">
+    <link rel="icon" href="asset/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="asset/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="asset/apple-touch-icon.png">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="squircle.css">
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="/theme.js" defer></script>
+</head>
+<body>
+    <main class="sheet">
+        <h1><a href="/">Dimitri</a> <span class="sep" aria-hidden="true">/</span> <span>squircle</span></h1>
+        <p>Continuous curvature for rounded corners, same as <a href="https://www.figma.com/blog/desperately-seeking-squircles">Figma</a> and <a href="https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous">iOS</a> use.</p>
+
+        <p>There are good libraries for it: <a href="https://corne.rs">corne.rs</a>, <a href="https://squircle.js.org">squircle.js.org</a>, <a href="https://github.com/phamfoo/figma-squircle">figma-squircle</a> to name a few. The&nbsp;issue I have with all of them – there's no need for an entire library.</p>
+
+        <p>I built 3 optimized single-file implementations for web (js), and android (view, compose). Here's a prompt I give to my agent:</p>
+        <div class="prompt">
+            <pre><code>Let's use squircles for rounded corners in this project.
+Pick and integrate an implementation from <a href="https://github.com/vadiole/squircle">github.com/vadiole/squircle</a>.</code></pre>
+            <button type="button" class="copy" aria-label="Copy prompt" hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <g class="icon-copy"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2"/><path d="M10.75 5.25V4.25a2 2 0 0 0-2-2h-4.5a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1"/></g>
+                    <path class="icon-check" d="M3.25 8.5l3 3 6.5-7"/>
+                </svg>
+            </button>
+            <span class="visually-hidden" role="status"></span>
+        </div>
+
+        <p contenteditable data-draft="comparison-intro" role="textbox" aria-label="Comparison introduction" aria-multiline="true">Comparison introduction</p>
+
+        <figure class="comparison" data-comparing>
+            <div class="comparison-stage">
+            <svg id="comparison-corner" viewBox="0 -24 648 456" role="img" tabindex="0" aria-label="A large squircle and a simplified phone home screen, with ordinary rounded corners behind the smoothed shapes for comparison." aria-describedby="comparison-lens-help">
+                <defs>
+                    <pattern id="comparison-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+                        <path d="M12 0H0V12" class="grid-minor"/>
+                    </pattern>
+                    <pattern id="comparison-grid-major" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <rect width="60" height="60" fill="url(#comparison-grid)"/>
+                        <path d="M60 0H0V60" class="grid-major"/>
+                    </pattern>
+                    <linearGradient id="comparison-grid-fade-x">
+                        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                        <stop offset="12%" stop-color="#fff"/>
+                        <stop offset="88%" stop-color="#fff"/>
+                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="comparison-grid-fade-y" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                        <stop offset="12%" stop-color="#fff"/>
+                        <stop offset="88%" stop-color="#fff"/>
+                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="comparison-grid-mask-x">
+                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-fade-x)"/>
+                    </mask>
+                    <mask id="comparison-grid-mask">
+                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-fade-y)" mask="url(#comparison-grid-mask-x)"/>
+                    </mask>
+                </defs>
+                <g id="comparison-scene">
+                    <g mask="url(#comparison-grid-mask)">
+                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-major)"/>
+                    </g>
+                    <g class="comparison-shapes"/>
+                </g>
+            </svg>
+            </div>
+            <span id="comparison-lens-help" class="visually-hidden">Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.</span>
+            <div class="comparison-controls">
+                <div class="comparison-action">
+                    <button type="button" class="compare" aria-controls="comparison-corner" aria-keyshortcuts="D" aria-describedby="compare-shortcut"><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> difference</span></span><kbd aria-hidden="true">D</kbd></button>
+                    <span class="compare-tooltip" id="compare-shortcut" role="tooltip">press D to toggle</span>
+                </div>
+            </div>
+        </figure>
+
+        <p contenteditable data-draft="curvature-intro" role="textbox" aria-label="Curvature introduction" aria-multiline="true">Curvature introduction</p>
+
+        <figure class="figure">
+            <svg class="corner" viewBox="70 -50 300 187.5" role="img"></svg>
+            <div class="control">
+                <label for="smoothing">Smoothing</label>
+                <output for="smoothing" aria-hidden="true"></output>
+                <div class="smoothing-slider">
+                    <span class="smoothing-marker" data-smoothing="0.6">ios</span>
+                    <input id="smoothing" type="range" min="0" max="1" step="0.01">
+                </div>
+            </div>
+        </figure>
+
+        <p contenteditable data-draft="0" role="textbox" aria-label="Description and explanation of controls" aria-multiline="true">Description and explanation of controls</p>
+
+        <p contenteditable data-draft="1" role="textbox" aria-label="Full code" aria-multiline="true">Full code</p>
+    </main>
+
+    <script type="module" src="squircle-page.js"></script>
+</body>
+</html>
