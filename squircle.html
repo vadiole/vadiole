@@ -170,7 +170,7 @@ html[data-button-prototype]:not([data-button-prototype="current"]) .compare,html
                 <input id="proto-blur" type="range" min="0" max="6" step="0.5" value="2">
                 <label for="proto-speed">Playback speed</label>
                 <select id="proto-speed"><option value="1">1×</option><option value="2">0.5×</option><option value="4">0.25×</option></select>
-                <div><button type="button" id="proto-values">Copy values</button></div>`;
+                <div><button type="button" id="proto-values">Copy values</button> <button type="button" id="proto-reset">Reset</button></div>`;
             document.body.append(panel);
             const input = name => panel.querySelector("#proto-" + name);
             function apply() {
@@ -198,6 +198,15 @@ html[data-button-prototype]:not([data-button-prototype="current"]) .compare,html
                 }
             }
             panel.addEventListener("input", apply);
+            input("reset").addEventListener("click", () => {
+                panel.querySelectorAll("input").forEach(e => e.value = e.defaultValue);
+                panel.querySelectorAll("select").forEach(e => {
+                    e.selectedIndex = [...e.options].findIndex(option => option.defaultSelected);
+                    if (e.selectedIndex < 0) e.selectedIndex = 0;
+                });
+                input("values").textContent = "Copy values";
+                apply();
+            });
             input("values").addEventListener("click", async () => {
                 const values = Object.fromEntries([...panel.querySelectorAll("input, select")].map(e => [e.id.replace("proto-", ""), e.value]));
                 await navigator.clipboard.writeText(JSON.stringify(values, null, 2));
