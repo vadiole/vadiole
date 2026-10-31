@@ -100,6 +100,8 @@ Pick and integrate an implementation from github.com/vadiole/squircle.
 
 Copy prompt
 
+Demo
+
 Play with the examples below to feel the difference. I had fun building them, and even more playing with them.
 
 hide difference
