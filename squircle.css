@@ -111,7 +111,7 @@
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    color: var(--muted);
+    color: var(--text);
     font: inherit;
     cursor: pointer;
     touch-action: manipulation;
@@ -126,7 +126,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .compare:hover,
     .copy:hover,
     .compare:hover kbd {
         color: var(--text);
