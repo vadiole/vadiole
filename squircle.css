@@ -562,12 +562,15 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .prompt {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0 0 1rem;
     border-radius: 12px;
     background: var(--hover);
 }
 
 .prompt pre {
+    grid-area: 1 / 1;
     margin: 0;
     padding: 1rem 1.25rem;
     overflow-x: auto;
@@ -580,9 +583,12 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 .copy {
-    position: absolute;
+    position: sticky;
     top: 0.625rem;
-    right: 0.625rem;
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    margin: 0.625rem;
     display: grid;
     place-items: center;
     width: 2rem;
