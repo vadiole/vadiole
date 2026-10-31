@@ -146,7 +146,7 @@ export function addLens(figure) {
         drag = { id: e.pointerId, dx, dy, x: e.clientX, y: e.clientY };
         target.setPointerCapture(e.pointerId);
         clearTimeout(pressTimer);
-        pressTimer = setTimeout(() => {
+        if (target === glass) pressTimer = setTimeout(() => {
             if (!drag) return;
             navigator.vibrate?.(10);
             zoomTo(zoom < maxZoom ? maxZoom : 2);
