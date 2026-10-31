@@ -384,7 +384,7 @@
     display: inline;
 }
 
-.radius-bubble rect {
+.radius-bubble path {
     fill: var(--text);
     stroke: none;
 }

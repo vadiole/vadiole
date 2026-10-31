@@ -1,4 +1,4 @@
-import { squircle, squircleClip } from "./squircle.js";
+import { squircle, squircleClip, squirclePath } from "./squircle.js";
 import "./squircle-comparison.js";
 
 const W = 320;
@@ -119,7 +119,7 @@ const fig = {};
     fig.halo = node(fig.handle, "circle", { class: "halo" });
     fig.dot = node(fig.handle, "circle", { class: "dot" });
     fig.bubble = node(fig.handle, "g", { class: "radius-bubble", "aria-hidden": "true" });
-    node(fig.bubble, "rect", { x: -46, y: -62, width: 92, height: 30, rx: 8 });
+    node(fig.bubble, "path", { d: squirclePath(92, 30, 8), transform: "translate(-46 -62)" });
     fig.radius = node(fig.bubble, "text", { x: 0, y: -47, "text-anchor": "middle", "dominant-baseline": "central" });
 }
 

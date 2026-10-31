@@ -9,6 +9,9 @@ const compareVerb = compare.querySelector(".compare-verb");
 const compareObject = compare.querySelector(".compare-object");
 const keycap = compare.querySelector("kbd");
 const playCompareSound = setupCompareSound();
+const tooltip = figure.querySelector(".compare-tooltip");
+squircleClip(tooltip, { radii: parseFloat(getComputedStyle(tooltip).borderTopLeftRadius) });
+tooltip.style.borderRadius = "0";
 
 for (const control of [compare, compare.querySelector("kbd")]) {
     const radius = parseFloat(getComputedStyle(control).borderTopLeftRadius);
