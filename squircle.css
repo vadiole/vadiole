@@ -244,6 +244,8 @@
     background: var(--text);
     color: var(--bg);
     font-size: 0.75rem;
+    -webkit-user-select: none;
+    user-select: none;
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
