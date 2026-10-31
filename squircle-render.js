@@ -23,7 +23,7 @@ const comparison = document.querySelector(".comparison");
 const gl = canvas?.getContext("webgl2", { antialias: true });
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const prefersDark = matchMedia("(prefers-color-scheme: dark)");
-const isDark = () => (document.documentElement.style.colorScheme || (prefersDark.matches ? "dark" : "light")) === "dark";
+const isDark = () => colorScheme() === "dark";
 
 function syncFallback() {
     if (!stage || "ready" in figure.dataset) return;
