@@ -111,24 +111,43 @@
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    color: var(--text);
+    color: var(--muted);
     font: inherit;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none;
     user-select: none;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 120ms var(--ease-out);
+}
+
+.compare,
+.copy {
+    transition: scale 150ms var(--ease-out), color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .compare:hover {
-        --compare-fill: var(--hover);
+    .compare:hover,
+    .copy:hover,
+    .compare:hover kbd {
+        color: var(--text);
     }
+
+    .copy:hover {
+        border-color: var(--underline);
+    }
+}
+
+.compare:active,
+.copy:active {
+    scale: 0.96;
 }
 
 .compare:active {
     --compare-fill: var(--hover);
+}
+
+.copy:active {
+    background: var(--hover);
 }
 
 .comparison-action:has(.compare:focus-visible) {
@@ -190,6 +209,7 @@
     stroke: var(--rail);
     stroke-width: 1;
     pointer-events: none;
+    transition: stroke 150ms ease, fill 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -230,6 +250,7 @@
     font: inherit;
     font-size: 0.875rem;
     line-height: 1.25;
+    transition: color 150ms ease;
 }
 
 .compare-tooltip {
@@ -605,7 +626,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 160ms var(--ease-out), color 160ms ease, border-color 160ms ease;
 }
 
 .copy::before {
@@ -616,17 +636,6 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 .copy[hidden] {
     display: none;
-}
-
-@media (hover: hover) {
-    .copy:hover {
-        border-color: var(--underline);
-        color: var(--text);
-    }
-}
-
-.copy:active {
-    transform: scale(0.94);
 }
 
 .copy:focus-visible {
@@ -670,6 +679,19 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .compare,
+    .copy,
+    .compare-outline,
+    .compare kbd,
+    .copy svg > * {
+        transition: none;
+    }
+
+    .compare:active,
+    .copy:active {
+        scale: none;
+    }
+
     .copy svg > * {
         transform: none !important;
         filter: none !important;
