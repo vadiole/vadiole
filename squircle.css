@@ -258,6 +258,8 @@
     bottom: calc(100% + 0.5rem);
     left: 50%;
     transform: translateX(-50%);
+    transform-origin: bottom center;
+    scale: 0.97;
     width: max-content;
     max-width: calc(100vw - 2rem);
     padding: 0.375rem 0.625rem;
@@ -284,6 +286,7 @@
 .comparison-action:not([data-shortcut-used]) .compare:not([data-tooltip-dismissed]):focus-visible + .compare-tooltip {
     visibility: visible;
     opacity: 1;
+    scale: 1;
     pointer-events: auto;
 }
 
@@ -291,8 +294,14 @@
     .comparison-action:not([data-shortcut-used]):hover .compare:not([data-tooltip-dismissed]) + .compare-tooltip {
         visibility: visible;
         opacity: 1;
+        scale: 1;
         pointer-events: auto;
-        transition: visibility 0s linear 200ms;
+        transition: opacity 125ms var(--ease-out) 200ms, scale 125ms var(--ease-out) 200ms, visibility 0s linear 200ms;
+    }
+
+    .comparison-action[data-tooltip-instant]:not([data-shortcut-used]):hover .compare:not([data-tooltip-dismissed]) + .compare-tooltip,
+    .comparison-action:not([data-shortcut-used]) .compare:not([data-tooltip-dismissed]):focus-visible + .compare-tooltip {
+        transition: none;
     }
 }
 
@@ -305,6 +314,19 @@
 
 @media (prefers-reduced-motion: reduce) {
     .comparison-action .compare {
+        transition: none;
+    }
+
+    .comparison-action .compare-tooltip {
+        scale: none;
+    }
+
+    .comparison-action:not([data-shortcut-used]):hover .compare:not([data-tooltip-dismissed]) + .compare-tooltip {
+        transition: visibility 0s linear 200ms;
+    }
+
+    .comparison-action[data-tooltip-instant]:not([data-shortcut-used]):hover .compare:not([data-tooltip-dismissed]) + .compare-tooltip,
+    .comparison-action:not([data-shortcut-used]) .compare:not([data-tooltip-dismissed]):focus-visible + .compare-tooltip {
         transition: none;
     }
 }

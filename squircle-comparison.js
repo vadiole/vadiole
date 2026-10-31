@@ -108,7 +108,26 @@ compare.addEventListener("click", () => {
 
 addLens(figure);
 
-compare.parentElement.addEventListener("pointerleave", () => delete compare.dataset.tooltipDismissed);
+let tooltipWarm = false;
+let tooltipOpenTimer;
+let tooltipCooldownTimer;
+const tooltipGroup = compare.parentElement;
+tooltipGroup.addEventListener("pointerenter", () => {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    clearTimeout(tooltipCooldownTimer);
+    tooltipGroup.toggleAttribute("data-tooltip-instant", tooltipWarm);
+    tooltipOpenTimer = setTimeout(() => {
+        if (!tooltipGroup.hasAttribute("data-shortcut-used") && !compare.hasAttribute("data-tooltip-dismissed")) tooltipWarm = true;
+    }, tooltipWarm ? 0 : 200);
+});
+tooltipGroup.addEventListener("pointerleave", () => {
+    clearTimeout(tooltipOpenTimer);
+    tooltipCooldownTimer = setTimeout(() => {
+        tooltipWarm = false;
+        delete tooltipGroup.dataset.tooltipInstant;
+    }, 300);
+    delete compare.dataset.tooltipDismissed;
+});
 compare.addEventListener("blur", () => delete compare.dataset.tooltipDismissed);
 
 document.addEventListener("keydown", e => {
