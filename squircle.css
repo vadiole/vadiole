@@ -65,6 +65,7 @@
     transform: scale(1);
 }
 
+.comparison-stage:has(.comparison-lens[data-draggable]) > svg,
 .comparison-lens[data-draggable] .comparison-lens-glass {
     pointer-events: auto;
     touch-action: none;

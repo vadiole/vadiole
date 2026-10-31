@@ -58,8 +58,9 @@ export function addLens(figure) {
     function position(animate = false) {
         if (!point) return;
         const { bounds, scale, size } = geometry || measure();
+        const lift = lens.hasAttribute("data-draggable") ? size / 2 + 24 : 0;
         const x = Math.max(0, Math.min(bounds.width - size, (point.x - view.x) * scale - size / 2));
-        const y = Math.max(0, Math.min(bounds.height - size, (point.y - view.y) * scale - size / 2));
+        const y = Math.max(lift ? -size : 0, Math.min(bounds.height - size, (point.y - view.y) * scale - size / 2 - lift));
         lens.toggleAttribute("data-moving", animate && lens.hasAttribute("data-active"));
         lens.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         content.style.transform = `translate3d(${size / 2 - (point.x - view.x) * scale * zoom}px, ${size / 2 - (point.y - view.y) * scale * zoom}px, 0) scale(${zoom / maxZoom})`;
@@ -75,6 +76,7 @@ export function addLens(figure) {
     source.addEventListener("pointerenter", () => { geometry = null; });
 
     source.addEventListener("pointermove", e => {
+        if (drag?.id === e.pointerId) return move(e);
         if (touch && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) > 8) touch = null;
         if (e.pointerType !== "mouse" || !hover.matches) return;
         pending = { x: e.clientX, y: e.clientY };
@@ -99,6 +101,10 @@ export function addLens(figure) {
             source.focus({ preventScroll: true });
             zoomed = true;
             zoomTo(maxZoom);
+        } else if (e.pointerType !== "mouse" && e.isPrimary && lens.hasAttribute("data-draggable")) {
+            drag = { id: e.pointerId, dx: 0, dy: 0 };
+            source.setPointerCapture(e.pointerId);
+            move(e);
         } else if (e.pointerType !== "mouse" && e.isPrimary) touch = { id: e.pointerId, x: e.clientX, y: e.clientY };
     });
 
@@ -136,13 +142,16 @@ export function addLens(figure) {
         glass.setPointerCapture(e.pointerId);
     });
 
-    glass.addEventListener("pointermove", e => {
-        if (drag?.id !== e.pointerId) return;
+    function move(e) {
         const { bounds } = geometry || measure();
         show(Math.max(bounds.left, Math.min(bounds.right, e.clientX - drag.dx)), Math.max(bounds.top, Math.min(bounds.bottom, e.clientY - drag.dy)), false);
+    }
+
+    glass.addEventListener("pointermove", e => {
+        if (drag?.id === e.pointerId) move(e);
     });
 
-    for (const type of ["pointerup", "pointercancel"]) glass.addEventListener(type, e => {
+    for (const target of [source, glass]) for (const type of ["pointerup", "pointercancel"]) target.addEventListener(type, e => {
         if (drag?.id === e.pointerId) drag = null;
     });
 
