@@ -48,7 +48,7 @@ function shape(x, y, width, height, radius, fill, parent = shapes) {
     element("path", { d: smooth, style: `fill: var(--comparison-${fill})` }, group);
 }
 
-shape(48, 84, 240, 240, 56, "shape");
+shape(84, 84, 240, 240, 56, "shape");
 const phoneBounds = { x: 38.27, y: 22.55, width: 658, height: 1427.17 };
 const phone = element("g", { transform: `translate(396 24) scale(${168 / 170})` }, shapes);
 function phoneShape(x, y, width, height, radius, fill) {
