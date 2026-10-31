@@ -85,7 +85,7 @@ og:description: Smooth rounded corners for the web, Jetpack Compose, and android
 
 Who doesn't like it when things look smooth and natural?
 
-For my projects, I wanted a squircle implementation that met these requirements:
+For my projects, I wanted a squircle implementation that:
 - Matches [Figma](https://www.figma.com/blog/desperately-seeking-squircles) and [iOS](https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous)
 - Works on android (view, compose) and the web (js)
 - Is contained in a single file
@@ -115,7 +115,7 @@ press D to toggle
 
 Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.
 
-A rendered slab with rounded corners lit by a low point light, showing a visible line where each corner meets the flat side.
+A rendered slab on a surface, lit from the side, showing how corner shape affects the light along its edges.
 
 Smoothing
 
