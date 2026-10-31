@@ -8,9 +8,10 @@ const SCENE = {
     shadow: { mapSize: 2048, fov: 140, near: 0.3, far: 8, softness: 0.00028, groundSoftness: 0.0007, bias: 0.0006, slopeOffset: [1.5, 3], normalOffset: [0.004, 0.02], grazingFade: 0.08, groundBias: 0.0012, groundFade: [1.6, 3.2] },
     drag: { yaw: 10, pitch: 4, degreesPerWidth: 60, pitchFactor: 0.5, overshoot: 0.25, settleMs: 250 },
     hover: { yaw: 20, pitch: 10, follow: 0.16 },
+    contact: { tightRadius: 0.01, wideRadius: 0.12, wallHeight: 0.09, fieldSize: 128, fieldExtent: 1.7 },
     palette: {
-        light: { albedo: [0.83, 0.81, 0.77], sky: [0.36, 0.36, 0.36], ground: [0.2, 0.19, 0.18], key: 0.95, exposure: 1.3, shade: [0.08, 0.07, 0.05], shadow: 0.22 },
-        dark: { albedo: [0.2, 0.19, 0.175], sky: [0.32, 0.31, 0.3], ground: [0.12, 0.115, 0.11], key: 0.95, exposure: 1.2, shade: [0, 0, 0], shadow: 0.5 },
+        light: { albedo: [0.83, 0.81, 0.77], sky: [0.36, 0.36, 0.36], ground: [0.2, 0.19, 0.18], key: 0.95, exposure: 1.3, shade: [0.08, 0.07, 0.05], shadow: 0.22, contactTight: 0.66, contactWide: 0.07, wallOcclusion: 0.2 },
+        dark: { albedo: [0.2, 0.19, 0.175], sky: [0.32, 0.31, 0.3], ground: [0.12, 0.115, 0.11], key: 0.95, exposure: 1.2, shade: [0, 0, 0], shadow: 0.5, contactTight: 0.55, contactWide: 0.2, wallOcclusion: 0.31 },
     },
     maxPixelRatio: 2,
 };
@@ -75,6 +76,7 @@ void main() {
 in vec3 vPos, vNormal, vObj;
 uniform mat4 uModel, uLightVP;
 uniform vec3 uEye, uLightPos, uAlbedo, uSky, uGround;
+uniform float uWallHeight, uWallOcclusion;
 uniform float uLightDistance, uMaxIntensity, uKey, uExposure, uRoughness, uGrain, uGrainScale, uGrainTilt, uGrainRoughness, uGrainTone, uBias, uGrazingFade;
 uniform vec2 uNormalOffset;
 out vec4 o;
@@ -107,7 +109,8 @@ void main() {
     float spec = d * g * f / (4.0 * nl * nv + 1e-4);
     vec3 ambient = mix(uGround, uSky, N.y * 0.5 + 0.5);
     vec3 albedo = uAlbedo * (1.0 + grain * uGrainTone);
-    vec3 c = albedo * (ambient + uKey * atten * nl * vis) + spec * nl * vis * uKey * atten;
+    float occlusion = 1.0 - uWallOcclusion * (1.0 - smoothstep(0.0, uWallHeight, vObj.y)) * (1.0 - abs(N.y));
+    vec3 c = albedo * (ambient * occlusion + uKey * atten * nl * vis) + spec * nl * vis * uKey * atten;
     c = 1.0 - exp(-c * uExposure);
     o = vec4(clamp(pow(c, vec3(1.0 / 2.2)) + dither(), 0.0, 1.0), 1.0);
 }`);
@@ -119,12 +122,18 @@ out vec3 vPos; out vec4 vLight;
 void main() { vPos = aPos; vLight = uLightVP * vec4(aPos, 1.0); gl_Position = uVP * vec4(aPos, 1.0); }`, shared + `
 in vec3 vPos; in vec4 vLight;
 uniform vec3 uShade, uCenter;
-uniform float uStrength, uBias;
+uniform float uStrength, uBias, uFieldExtent, uTightRadius, uWideRadius, uContactTight, uContactWide;
+uniform sampler2D uEdge;
+uniform mat4 uModelInverse;
 uniform vec2 uFade;
 out vec4 o;
 void main() {
     float fade = 1.0 - smoothstep(uFade.x, uFade.y, length(vPos.xz - uCenter.xz));
-    float a = max((1.0 - visibility(vLight, uBias)) * uStrength * fade + dither(), 0.0);
+    vec2 local = abs((uModelInverse * vec4(vPos, 1.0)).xz);
+    float edge = texture(uEdge, local / uFieldExtent).r + max(max(local.x, local.y) - uFieldExtent, 0.0);
+    float contact = 1.0 - (1.0 - uContactTight * exp(-edge / uTightRadius)) * (1.0 - uContactWide * exp(-edge / uWideRadius));
+    float shadowed = (1.0 - visibility(vLight, uBias)) * uStrength * fade;
+    float a = max(1.0 - (1.0 - shadowed) * (1.0 - contact) + dither(), 0.0);
     o = vec4(uShade * a, a);
 }`);
 
@@ -143,7 +152,32 @@ void main() {
 
     const G = 8;
     const ground = buffer(new Float32Array([-G, 0, -G, G, 0, -G, G, 0, G, -G, 0, -G, G, 0, G, -G, 0, G]), 3);
-    const slabs = { rounded: buffer(slab(0), 6), squircle: buffer(slab(SCENE.slab.smoothing), 6) };
+    const slabs = Object.fromEntries([["rounded", 0], ["squircle", SCENE.slab.smoothing]].map(([name, smoothing]) => {
+        const points = outline(-SCENE.slab.size / 2, -SCENE.slab.size / 2, SCENE.slab.size, SCENE.slab.size, SCENE.slab.radius, smoothing);
+        return [name, { ...buffer(slab(points), 6), edge: edgeTexture(points) }];
+    }));
+
+    function edgeTexture(points) {
+        const { fieldSize: n, fieldExtent: extent } = SCENE.contact;
+        const quadrant = points.filter(([x, z]) => x >= -1e-6 && z >= -1e-6);
+        const field = new Float32Array(n * n);
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+            const x = (i + 0.5) / n * extent, z = (j + 0.5) / n * extent;
+            let best = Infinity, nearest;
+            for (const point of quadrant) {
+                const d = (x - point[0]) ** 2 + (z - point[1]) ** 2;
+                if (d < best) [best, nearest] = [d, point];
+            }
+            field[j * n + i] = (x - nearest[0]) * nearest[2] + (z - nearest[1]) * nearest[3] > 0 ? Math.sqrt(best) : 0;
+        }
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, n, n, 0, gl.RED, gl.FLOAT, field);
+        for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) {
+            gl.texParameteri(gl.TEXTURE_2D, key, value);
+        }
+        return texture;
+    }
 
     function program(vertex, fragment) {
         const p = gl.createProgram();
@@ -186,7 +220,8 @@ void main() {
         const { light, material, shadow } = SCENE;
         const colors = SCENE.palette[isDark() ? "dark" : "light"];
         const t = camera.target;
-        const model = mul(translate(t[0], 0, t[2]), mul(rotateY(rad(view.yaw)), translate(-t[0], 0, -t[2])));
+        const turn = angle => mul(translate(t[0], 0, t[2]), mul(rotateY(angle), translate(-t[0], 0, -t[2])));
+        const model = turn(rad(view.yaw)), modelInverse = turn(-rad(view.yaw));
         const eye = direction(camera.azimuth, camera.elevation + view.pitch).map((v, i) => t[i] + v * camera.distance);
         const viewProjection = mul(perspective(rad(camera.fov), w / h, 0.1, 30), lookAt(eye, t));
         const lightPos = direction(light.azimuth + view.lightYaw, Math.max(light.elevationLimits[0], Math.min(light.elevationLimits[1], light.elevation + view.lightPitch))).map((v, i) => t[i] + v * light.distance);
@@ -227,6 +262,8 @@ void main() {
         gl.uniform3fv(u.uGround, colors.ground);
         gl.uniform1f(u.uKey, colors.key);
         gl.uniform1f(u.uExposure, colors.exposure);
+        gl.uniform1f(u.uWallHeight, SCENE.contact.wallHeight);
+        gl.uniform1f(u.uWallOcclusion, colors.wallOcclusion);
         gl.uniform1f(u.uRoughness, material.roughness);
         gl.uniform1f(u.uGrain, material.grain);
         gl.uniform1f(u.uGrainScale, material.grainScale);
@@ -247,6 +284,15 @@ void main() {
         gl.uniformMatrix4fv(g.uVP, false, viewProjection);
         gl.uniformMatrix4fv(g.uLightVP, false, lightViewProjection);
         gl.uniform3fv(g.uShade, colors.shade);
+        gl.uniformMatrix4fv(g.uModelInverse, false, modelInverse);
+        gl.uniform1f(g.uFieldExtent, SCENE.contact.fieldExtent);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, mesh.edge);
+        gl.uniform1i(g.uEdge, 1);
+        gl.uniform1f(g.uTightRadius, SCENE.contact.tightRadius);
+        gl.uniform1f(g.uWideRadius, SCENE.contact.wideRadius);
+        gl.uniform1f(g.uContactTight, colors.contactTight);
+        gl.uniform1f(g.uContactWide, colors.contactWide);
         gl.uniform1f(g.uStrength, colors.shadow);
         gl.uniform3fv(g.uCenter, t);
         gl.uniform2fv(g.uFade, shadow.groundFade);
@@ -337,9 +383,8 @@ void main() {
     });
 }
 
-function slab(smoothing) {
-    const { size, radius, height } = SCENE.slab;
-    const points = outline(-size / 2, -size / 2, size, size, radius, smoothing);
+function slab(points) {
+    const { height } = SCENE.slab;
     const v = [];
     const vertex = (...values) => v.push(...values);
     for (let i = 0; i < points.length; i++) {
