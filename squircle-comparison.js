@@ -70,39 +70,7 @@ let buttonAnimations = [];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const buttonSurface = compare.querySelector(":scope > .compare-outline");
 
-compare.addEventListener("click", event => {
-    const prototype = document.documentElement.dataset.buttonPrototype;
-    if (prototype && prototype !== "current") {
-        const active = figure.toggleAttribute("data-comparing");
-        let current = compareVerb.querySelector(".compare-current");
-        if (!current) {
-            current = document.createElement("span");
-            current.className = "compare-current";
-            current.textContent = compareVerb.textContent;
-            compareVerb.replaceChildren(current);
-        }
-        buttonAnimations.forEach(animation => animation.cancel());
-        const previous = document.createElement("span");
-        previous.className = "compare-previous";
-        previous.setAttribute("aria-hidden", "true");
-        previous.textContent = current.textContent;
-        current.textContent = active ? "hide" : "show";
-        compareVerb.querySelector(".compare-previous")?.remove();
-        compareVerb.append(previous);
-        if (!reducedMotion.matches && event.detail > 0) {
-            const style = getComputedStyle(document.documentElement);
-            const duration = parseFloat(style.getPropertyValue("--swap-time")) || 150;
-            const blur = document.documentElement.dataset.buttonPrototype === "blur" ? parseFloat(style.getPropertyValue("--swap-blur") || "2") : 0;
-            const timing = { duration, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };
-            buttonAnimations = [
-                current.animate({ opacity: [0, 1], filter: [`blur(${blur}px)`, "blur(0px)"] }, timing),
-                previous.animate({ opacity: [1, 0], filter: ["blur(0px)", `blur(${blur}px)`] }, timing)
-            ];
-        } else buttonAnimations = [];
-        playCompareSound(active);
-
-        return;
-    }
+compare.addEventListener("click", () => {
     const before = [buttonSurface, compareObject, keycap].map(node => node.getBoundingClientRect());
     buttonAnimations.forEach(animation => animation.cancel());
     const oldWord = compareVerb.querySelector(".compare-current")?.textContent ?? compareVerb.textContent;
