@@ -28,6 +28,7 @@ export function addLens(figure) {
     let point = null;
     let touch = null;
     let pinned = false;
+    let drag = null;
 
     function measure() {
         const bounds = source.getBoundingClientRect();
@@ -45,7 +46,9 @@ export function addLens(figure) {
         frame = 0;
         pending = null;
         if (lens.hasAttribute("data-active")) lens.removeAttribute("data-active");
+        lens.removeAttribute("data-draggable");
         pinned = false;
+        drag = null;
     }
 
     function isShape(x, y) {
@@ -122,7 +125,25 @@ export function addLens(figure) {
             return;
         }
         pinned = true;
+        lens.setAttribute("data-draggable", "");
         show(e.clientX, e.clientY, true);
+    });
+
+    glass.addEventListener("pointerdown", e => {
+        if (!lens.hasAttribute("data-draggable") || !e.isPrimary) return;
+        const { bounds, scale } = geometry || measure();
+        drag = { id: e.pointerId, dx: e.clientX - (bounds.left + (point.x - view.x) * scale), dy: e.clientY - (bounds.top + (point.y - view.y) * scale) };
+        glass.setPointerCapture(e.pointerId);
+    });
+
+    glass.addEventListener("pointermove", e => {
+        if (drag?.id !== e.pointerId) return;
+        const { bounds } = geometry || measure();
+        show(Math.max(bounds.left, Math.min(bounds.right, e.clientX - drag.dx)), Math.max(bounds.top, Math.min(bounds.bottom, e.clientY - drag.dy)), false);
+    });
+
+    for (const type of ["pointerup", "pointercancel"]) glass.addEventListener(type, e => {
+        if (drag?.id === e.pointerId) drag = null;
     });
 
     function zoomTo(to) {

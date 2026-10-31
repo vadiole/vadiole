@@ -65,6 +65,11 @@
     transform: scale(1);
 }
 
+.comparison-lens[data-draggable] .comparison-lens-glass {
+    pointer-events: auto;
+    touch-action: none;
+}
+
 .comparison-lens canvas {
     display: block;
     max-width: none;
@@ -348,6 +353,10 @@
 
 :root:not(.js) .comparison {
     display: none;
+}
+
+.sheet > h2 {
+    margin-top: var(--space-5);
 }
 
 .render {
