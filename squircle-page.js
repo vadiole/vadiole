@@ -289,6 +289,15 @@ document.querySelectorAll("[data-draft]").forEach(p => {
     });
 });
 
+const pressResizeObserver = new ResizeObserver(entries => {
+    for (const entry of entries) {
+        const { inlineSize, blockSize } = entry.borderBoxSize[0];
+        const size = Math.max(inlineSize, blockSize);
+        if (size > 0) entry.target.style.setProperty("--press-scale", 1 - 3 / size);
+    }
+});
+for (const button of document.querySelectorAll(".compare, .copy")) pressResizeObserver.observe(button);
+
 for (const block of document.querySelectorAll(".prompt")) {
     squircleClip(block);
     const button = block.querySelector(".copy");

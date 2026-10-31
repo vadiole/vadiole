@@ -138,7 +138,7 @@
 
 .compare:active,
 .copy:active {
-    scale: 0.99;
+    scale: var(--press-scale, 1);
 }
 
 .compare:active {
