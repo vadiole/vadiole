@@ -29,6 +29,7 @@ export function addLens(figure) {
     let touch = null;
     let pinned = false;
     let drag = null;
+    let pressTimer = 0;
 
     function measure() {
         const bounds = source.getBoundingClientRect();
@@ -49,6 +50,7 @@ export function addLens(figure) {
         lens.removeAttribute("data-draggable");
         pinned = false;
         drag = null;
+        clearTimeout(pressTimer);
     }
 
     function isShape(x, y) {
@@ -102,8 +104,7 @@ export function addLens(figure) {
             zoomed = true;
             zoomTo(maxZoom);
         } else if (e.pointerType !== "mouse" && e.isPrimary && lens.hasAttribute("data-draggable")) {
-            drag = { id: e.pointerId, dx: 0, dy: 0 };
-            source.setPointerCapture(e.pointerId);
+            startDrag(e, source, 0, 0);
             move(e);
         } else if (e.pointerType !== "mouse" && e.isPrimary) touch = { id: e.pointerId, x: e.clientX, y: e.clientY };
     });
@@ -138,11 +139,22 @@ export function addLens(figure) {
     glass.addEventListener("pointerdown", e => {
         if (!lens.hasAttribute("data-draggable") || !e.isPrimary) return;
         const { bounds, scale } = geometry || measure();
-        drag = { id: e.pointerId, dx: e.clientX - (bounds.left + (point.x - view.x) * scale), dy: e.clientY - (bounds.top + (point.y - view.y) * scale) };
-        glass.setPointerCapture(e.pointerId);
+        startDrag(e, glass, e.clientX - (bounds.left + (point.x - view.x) * scale), e.clientY - (bounds.top + (point.y - view.y) * scale));
     });
 
+    function startDrag(e, target, dx, dy) {
+        drag = { id: e.pointerId, dx, dy, x: e.clientX, y: e.clientY };
+        target.setPointerCapture(e.pointerId);
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => {
+            if (!drag) return;
+            navigator.vibrate?.(10);
+            zoomTo(zoom < maxZoom ? maxZoom : 2);
+        }, 450);
+    }
+
     function move(e) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) clearTimeout(pressTimer);
         const { bounds } = geometry || measure();
         show(Math.max(bounds.left, Math.min(bounds.right, e.clientX - drag.dx)), Math.max(bounds.top, Math.min(bounds.bottom, e.clientY - drag.dy)), false);
     }
@@ -152,7 +164,9 @@ export function addLens(figure) {
     });
 
     for (const target of [source, glass]) for (const type of ["pointerup", "pointercancel"]) target.addEventListener(type, e => {
-        if (drag?.id === e.pointerId) drag = null;
+        if (drag?.id !== e.pointerId) return;
+        drag = null;
+        clearTimeout(pressTimer);
     });
 
     function zoomTo(to) {

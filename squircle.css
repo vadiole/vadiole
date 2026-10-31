@@ -69,6 +69,7 @@
 .comparison-lens[data-draggable] .comparison-lens-glass {
     pointer-events: auto;
     touch-action: none;
+    -webkit-touch-callout: none;
 }
 
 .comparison-lens canvas {
