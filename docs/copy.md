@@ -83,14 +83,18 @@ og:description: Smooth rounded corners for the web, Jetpack Compose, and android
 
 [Dimitri](/) / squircle
 
-Continuous curvature for rounded corners, same as [Figma](https://www.figma.com/blog/desperately-seeking-squircles) and [iOS](https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous) use.
+Who doesn't like when things look smooth and natural?
 
-There are good libraries for it: [corne.rs](https://corne.rs), [squircle.js.org](https://squircle.js.org), [figma-squircle](https://github.com/phamfoo/figma-squircle) to name a few. The issue I have with all of them – there's no need for an entire library.
+For my projects I wanted an implementation of squircles that match these requirements:
+- Look like [Figma](https://www.figma.com/blog/desperately-seeking-squircles) and [iOS](https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous)
+- Available for android (view, compose), and web (js)
+- Contained in a single file I can copy
+- Optimized performance
 
-I built 3 optimized single-file implementations for web (js), and android (view, compose). Here's a prompt I give to my agent:
+Now for every new project, I just paste this prompt to my agent:
 
 ```
-Let's use squircles for rounded corners in this project.
+Let's use squircles for all the rounded corners in this project.
 Pick and integrate an implementation from github.com/vadiole/squircle.
 ```
 
