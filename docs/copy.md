@@ -87,7 +87,7 @@ Who doesn't like it when things look smooth and natural?
 
 For my projects, I wanted a squircle implementation that:
 - Matches [Figma](https://www.figma.com/blog/desperately-seeking-squircles) and [iOS](https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous)
-- Works on android (view, compose) and the web (js)
+- Works on android and the web
 - Is contained in a single file
 - Has optimized performance
 
