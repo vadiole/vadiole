@@ -213,7 +213,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .compare:hover .compare-outline {
+    .compare:hover > .compare-outline {
         stroke: var(--underline);
     }
 }
