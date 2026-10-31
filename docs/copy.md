@@ -111,6 +111,8 @@ press D to toggle
 
 Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.
 
+A rendered slab with rounded corners lit by a low point light, showing a visible line where each corner meets the flat side.
+
 Smoothing
 
 ios

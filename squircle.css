@@ -350,6 +350,32 @@
     display: none;
 }
 
+.render {
+    margin: 3rem 0;
+}
+
+.render-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.render-stage img,
+.render-stage canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.render[data-ready] picture {
+    opacity: 0;
+}
+
 .figure > svg {
     display: block;
     width: 100%;

@@ -1,5 +1,6 @@
 import { squircle, squircleClip, squirclePath } from "./squircle.js";
 import "./squircle-comparison.js";
+import "./squircle-render.js";
 
 const W = 320;
 const SIZE = 1000;

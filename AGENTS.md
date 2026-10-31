@@ -26,6 +26,7 @@ It's a selection of things the user values and cares about: projects, ideas, and
 - Respect `prefers-reduced-motion`.
 - Pages: `index.html`, `people.html`, `photos.html`, `squircle.html`, and `404.html`. A new page needs the user's approval.
 - URLs are short, lowercase, and easy to say aloud: `/photos`, `/photo/fuji-1.avif`. Pages have no `.html` in links, no dates, and no nesting unless it's needed.
+- Images: AVIF first, with a JPEG backup for photos and a WebP backup for images that need transparency.
 - Keep `sitemap.xml` and page meta in sync when pages change.
 - Files that aren't part of the site go into `exclude` in `_config.yml`.
 
