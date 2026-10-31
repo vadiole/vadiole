@@ -101,6 +101,7 @@
 }
 
 .compare {
+    --press-scale: 0.982;
     position: relative;
     display: flex;
     align-items: center;
@@ -138,7 +139,7 @@
 
 .compare:active,
 .copy:active {
-    scale: var(--press-scale, 1);
+    scale: var(--press-scale);
 }
 
 .compare:active {
@@ -605,6 +606,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 .copy {
+    --press-scale: 0.90625;
     position: sticky;
     top: 0.625rem;
     grid-area: 1 / 1;
