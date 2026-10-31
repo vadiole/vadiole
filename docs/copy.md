@@ -102,7 +102,7 @@ Copy prompt
 
 Demo
 
-Play with the examples below to feel the difference. I had fun building them, and even more playing with them.
+Play with the interactive examples below to feel the difference. It's subtle but visible. I had fun building them, and even more fun playing with them.
 
 hide difference
 show difference

@@ -110,6 +110,20 @@ p {
     margin: 0 0 var(--space-2);
 }
 
+ul {
+    margin: 0 0 var(--space-2);
+    padding-left: 1.5em;
+    list-style-type: "- ";
+}
+
+li {
+    padding-left: 0.25em;
+}
+
+p:has(+ ul) {
+    margin-bottom: 0;
+}
+
 p:last-child {
     margin-bottom: 0;
 }
