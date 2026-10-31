@@ -386,6 +386,26 @@
     opacity: 0;
 }
 
+@media (max-width: 512px) {
+    .render-stage {
+        --crop-x: 0.12;
+        --crop-y: 0.22;
+        --crop-width: 0.76;
+        --crop-height: 0.62;
+        aspect-ratio: calc(16 * var(--crop-width)) / calc(10 * var(--crop-height));
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .render-stage img,
+    .render-stage canvas {
+        top: calc(-100% * var(--crop-y) / var(--crop-height));
+        left: calc(-100% * var(--crop-x) / var(--crop-width));
+        width: calc(100% / var(--crop-width));
+        height: calc(100% / var(--crop-height));
+    }
+}
+
 .figure > svg {
     display: block;
     width: 100%;
