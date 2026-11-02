@@ -362,7 +362,56 @@
 }
 
 .render {
-    margin: 3rem 0;
+    position: relative;
+    margin: var(--space-5) 0;
+    padding-top: var(--space-3);
+}
+
+.render-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.render-header h2 {
+    margin: 0;
+}
+
+.render-compare {
+    justify-content: center;
+    min-width: 9.25rem;
+    padding-inline: 0.875rem;
+    border-color: var(--rail);
+}
+
+.render-compare[hidden] {
+    display: none;
+}
+
+.render-compare:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .render-compare:hover {
+        border-color: var(--underline);
+        background: var(--hover);
+    }
+}
+
+@media (min-width: 513px) and (min-height: 513px) {
+    .render::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline: calc(-1 * var(--space-5));
+        height: 1px;
+        background: var(--dash-x) left top / var(--period) 1px repeat-x;
+    }
 }
 
 .render-stage {
@@ -388,6 +437,12 @@
 }
 
 @media (max-width: 512px) {
+    .render-compare {
+        min-width: 0;
+        padding-inline: 0.5rem;
+        font-size: 0.875rem;
+    }
+
     .render-stage {
         --crop-x: 0.12;
         --crop-y: 0.22;

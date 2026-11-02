@@ -115,6 +115,11 @@ press D to toggle
 
 Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.
 
+Light and shadow
+
+show difference
+hide difference
+
 A rendered slab on a surface, lit from the side, showing how corner shape affects the light along its edges.
 
 Smoothing

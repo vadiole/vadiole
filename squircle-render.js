@@ -19,7 +19,7 @@ const SCENE = {
 const figure = document.querySelector(".render");
 const stage = figure?.querySelector(".render-stage");
 const canvas = stage?.querySelector("canvas");
-const comparison = document.querySelector(".comparison");
+const compare = figure?.querySelector(".render-compare");
 const gl = canvas?.getContext("webgl2", { antialias: true });
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const prefersDark = matchMedia("(prefers-color-scheme: dark)");
@@ -236,7 +236,7 @@ void main() {
         const viewProjection = mul(perspective(rad(camera.fov), w / h, 0.1, 30), lookAt(eye, t));
         const lightPos = direction(light.azimuth + view.lightYaw, Math.max(light.elevationLimits[0], Math.min(light.elevationLimits[1], light.elevation + view.lightPitch))).map((v, i) => t[i] + v * light.distance);
         const lightViewProjection = mul(perspective(rad(shadow.fov), 1, shadow.near, shadow.far), lookAt(lightPos, t));
-        const mesh = slabs[comparison?.hasAttribute("data-comparing") ? "rounded" : "squircle"];
+        const mesh = slabs[figure.hasAttribute("data-comparing") ? "rounded" : "squircle"];
         const key = `${view.yaw},${view.pitch},${w / h},${mesh.count}`;
         if (key !== hitKey) {
             hitKey = key;
@@ -419,7 +419,13 @@ void main() {
         if (moving) hoverFrame = requestAnimationFrame(follow);
     }
 
-    if (comparison) new MutationObserver(render).observe(comparison, { attributes: true, attributeFilter: ["data-comparing"] });
+    compare.hidden = false;
+    compare.addEventListener("click", () => {
+        const active = figure.toggleAttribute("data-comparing");
+        compare.textContent = active ? "hide difference" : "show difference";
+        compare.setAttribute("aria-pressed", String(active));
+        render();
+    });
     new ResizeObserver(render).observe(canvas);
     prefersDark.addEventListener("change", render);
     document.addEventListener("themechange", render);

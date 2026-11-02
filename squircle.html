@@ -97,8 +97,12 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
             </div>
         </figure>
 
-        <figure class="render">
-            <div class="render-stage">
+        <figure class="render" aria-labelledby="light-shadow-title">
+            <div class="render-header">
+                <h2 id="light-shadow-title">Light and shadow</h2>
+                <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="false" hidden>show difference</button>
+            </div>
+            <div class="render-stage" id="light-shadow-stage">
                 <picture>
                     <source srcset="asset/squircle-slab-dark.avif" type="image/avif" media="(prefers-color-scheme: dark)" data-scheme="dark">
                     <source srcset="asset/squircle-slab-light.avif" type="image/avif" media="(prefers-color-scheme: light)" data-scheme="light">
