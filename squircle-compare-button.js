@@ -4,7 +4,7 @@ import { setupCompareSound } from "./squircle-sound.js";
 const playCompareSound = setupCompareSound();
 const controls = [];
 
-document.addEventListener("keydown", e => {
+document.addEventListener("keyup", e => {
     if (e.key === "Escape") controls.forEach(({ compare }) => compare.dataset.tooltipDismissed = "");
     if (e.key.toLowerCase() !== "d" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
     if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role="textbox"]')) return;
