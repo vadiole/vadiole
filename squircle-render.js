@@ -154,7 +154,7 @@ void main() {
     const ground = buffer(new Float32Array([-G, 0, -G, G, 0, -G, G, 0, G, -G, 0, -G, G, 0, G, -G, 0, G]), 3);
     const slabs = Object.fromEntries([["rounded", 0], ["squircle", SCENE.slab.smoothing]].map(([name, smoothing]) => {
         const points = outline(-SCENE.slab.size / 2, -SCENE.slab.size / 2, SCENE.slab.size, SCENE.slab.size, SCENE.slab.radius, smoothing);
-        return [name, { ...buffer(slab(points), 6), edge: edgeTexture(points) }];
+        return [name, { ...buffer(slab(points), 6), points, edge: edgeTexture(points) }];
     }));
 
     function edgeTexture(points) {
@@ -211,6 +211,16 @@ void main() {
         return { vao, count: data.length / stride };
     }
 
+    let hitPath = new Path2D(), hitKey = "", pointer = null;
+    const hitContext = document.createElement("canvas").getContext("2d");
+    const overShape = e => {
+        const box = canvas.getBoundingClientRect();
+        return !gl.isContextLost() && hitContext.isPointInPath(hitPath, (e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2);
+    };
+    const updateCursor = () => {
+        stage.style.cursor = drag ? "grabbing" : pointer && overShape(pointer) ? "grab" : "";
+    };
+
     function frame() {
         const ratio = Math.min(devicePixelRatio || 1, SCENE.maxPixelRatio);
         const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
@@ -227,6 +237,33 @@ void main() {
         const lightPos = direction(light.azimuth + view.lightYaw, Math.max(light.elevationLimits[0], Math.min(light.elevationLimits[1], light.elevation + view.lightPitch))).map((v, i) => t[i] + v * light.distance);
         const lightViewProjection = mul(perspective(rad(shadow.fov), 1, shadow.near, shadow.far), lookAt(lightPos, t));
         const mesh = slabs[comparison?.hasAttribute("data-comparing") ? "rounded" : "squircle"];
+        const key = `${view.yaw},${view.pitch},${w / h},${mesh.count}`;
+        if (key !== hitKey) {
+            hitKey = key;
+            const matrix = mul(viewProjection, model);
+            const projected = mesh.points.flatMap(([x, z]) => [0, SCENE.slab.height].map(y => {
+                const v = [x, y, z, 1];
+                const clip = [0, 1, 3].map(row => v.reduce((sum, value, column) => sum + matrix[column * 4 + row] * value, 0));
+                return [clip[0] / clip[2], clip[1] / clip[2]];
+            })).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+            const half = points => {
+                const hull = [];
+                for (const p of points) {
+                    while (hull.length > 1) {
+                        const a = hull[hull.length - 2], b = hull[hull.length - 1];
+                        if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break;
+                        hull.pop();
+                    }
+                    hull.push(p);
+                }
+                return hull.slice(0, -1);
+            };
+            const hull = [...half(projected), ...half(projected.reverse())];
+            hitPath = new Path2D();
+            hull.forEach(([x, y], i) => i ? hitPath.lineTo(x, y) : hitPath.moveTo(x, y));
+            hitPath.closePath();
+        }
+        updateCursor();
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, shadowBuffer);
         gl.viewport(0, 0, mapSize, mapSize);
@@ -315,12 +352,15 @@ void main() {
     const unstretch = (v, limit) => Math.abs(v) <= limit ? v : Math.sign(v) * (limit + (Math.abs(v) - limit) / SCENE.drag.overshoot);
 
     stage.addEventListener("pointerdown", e => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 || drag || !overShape(e)) return;
         cancelAnimationFrame(settle);
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: unstretch(view.yaw - home.yaw, SCENE.drag.yaw), pitch: unstretch(view.pitch - home.pitch, SCENE.drag.pitch) };
         stage.setPointerCapture(e.pointerId);
+        updateCursor();
     });
     stage.addEventListener("pointermove", e => {
+        if (e.pointerType === "mouse") pointer = e;
+        updateCursor();
         if (!drag) {
             if (e.pointerType === "mouse") hoverTo(e);
             return;
@@ -334,6 +374,7 @@ void main() {
     const release = e => {
         if (!drag || e.pointerId !== drag.id) return;
         drag = null;
+        updateCursor();
         const from = [view.yaw, view.pitch];
         const to = [home.yaw + clamp(from[0] - home.yaw, SCENE.drag.yaw), home.pitch + clamp(from[1] - home.pitch, SCENE.drag.pitch)];
         const start = performance.now();
@@ -349,7 +390,12 @@ void main() {
     };
     stage.addEventListener("pointerup", release);
     stage.addEventListener("pointercancel", release);
-    stage.addEventListener("pointerleave", e => { if (!drag && e.pointerType === "mouse") hoverTo(null); });
+    stage.addEventListener("lostpointercapture", release);
+    stage.addEventListener("pointerleave", e => {
+        pointer = null;
+        updateCursor();
+        if (!drag && e.pointerType === "mouse") hoverTo(null);
+    });
 
     function hoverTo(e) {
         if (e) {
