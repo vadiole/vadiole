@@ -237,7 +237,7 @@ void main() {
         const viewProjection = mul(perspective(rad(camera.fov), w / h, 0.1, 30), lookAt(eye, t));
         const lightPos = direction(light.azimuth + view.lightYaw, Math.max(light.elevationLimits[0], Math.min(light.elevationLimits[1], light.elevation + view.lightPitch))).map((v, i) => t[i] + v * light.distance);
         const lightViewProjection = mul(perspective(rad(shadow.fov), 1, shadow.near, shadow.far), lookAt(lightPos, t));
-        const mesh = slabs[figure.hasAttribute("data-comparing") ? "rounded" : "squircle"];
+        const mesh = slabs[figure.hasAttribute("data-comparing") ? "squircle" : "rounded"];
         const key = `${view.yaw},${view.pitch},${w / h},${mesh.count}`;
         if (key !== hitKey) {
             hitKey = key;

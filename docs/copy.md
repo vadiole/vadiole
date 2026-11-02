@@ -117,8 +117,8 @@ Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arr
 
 Light and shadow
 
-show difference
-hide difference
+hide smoothing
+show smoothing
 
 A rendered slab on a surface, lit from the side, showing how corner shape affects the light along its edges.
 
