@@ -2,6 +2,19 @@ import { squirclePath, squircleClip } from "./squircle.js";
 import { setupCompareSound } from "./squircle-sound.js";
 
 const playCompareSound = setupCompareSound();
+const controls = [];
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") controls.forEach(({ compare }) => compare.dataset.tooltipDismissed = "");
+    if (e.key.toLowerCase() !== "d" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
+    if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role="textbox"]')) return;
+    e.preventDefault();
+    controls.forEach(({ compare, toggle }, index) => {
+        compare.parentElement.dataset.shortcutUsed = "";
+        const active = toggle(false);
+        if (index === 0) playCompareSound(active);
+    });
+});
 
 export function setupCompareButton(figure, onToggle) {
     const compare = figure.querySelector(".compare");
@@ -36,7 +49,7 @@ export function setupCompareButton(figure, onToggle) {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const buttonSurface = compare.querySelector(":scope > .compare-outline");
 
-    compare.addEventListener("click", () => {
+    const toggle = sound => {
         const before = [buttonSurface, compareObject, keycap].map(node => node.getBoundingClientRect());
         buttonAnimations.forEach(animation => animation.cancel());
         const oldWord = compareVerb.querySelector(".compare-current")?.textContent ?? compareVerb.textContent;
@@ -67,8 +80,11 @@ export function setupCompareButton(figure, onToggle) {
                 previousWord.animate({ opacity: [1, 0] }, timing),
             ];
         } else buttonAnimations = [];
-        playCompareSound(active);
-    });
+        if (sound) playCompareSound(active);
+        return active;
+    };
+    compare.addEventListener("click", () => toggle(true));
+    controls.push({ compare, toggle });
 
     let tooltipWarm = false;
     let tooltipOpenTimer;
@@ -92,12 +108,4 @@ export function setupCompareButton(figure, onToggle) {
     });
     compare.addEventListener("blur", () => delete compare.dataset.tooltipDismissed);
 
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape") compare.dataset.tooltipDismissed = "";
-        if (e.key.toLowerCase() !== "d" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
-        if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role="textbox"]')) return;
-        e.preventDefault();
-        compare.parentElement.dataset.shortcutUsed = "";
-        compare.click();
-    });
 }
