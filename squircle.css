@@ -395,13 +395,21 @@
 }
 
 @media (min-width: 513px) and (min-height: 513px) {
-    .render::before {
+    .render::before,
+    .render::after {
         content: "";
         position: absolute;
-        top: 0;
         inset-inline: calc(-1 * var(--space-5));
         height: 1px;
         background: var(--dash-x) left top / var(--period) 1px repeat-x;
+    }
+
+    .render::before {
+        top: 0;
+    }
+
+    .render::after {
+        bottom: 0;
     }
 }
 
