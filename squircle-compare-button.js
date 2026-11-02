@@ -6,7 +6,7 @@ const controls = [];
 
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") controls.forEach(({ compare }) => compare.dataset.tooltipDismissed = "");
-    if (e.key.toLowerCase() !== "d" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
+    if (e.key.toLowerCase() !== "s" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
     if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role="textbox"]')) return;
     e.preventDefault();
     controls.forEach(({ compare, toggle }, index) => {

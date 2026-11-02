@@ -51,6 +51,12 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
         <p>Play with the interactive examples below to feel the difference. It's subtle but visible. I had fun building them, and even more fun playing with them.</p>
 
         <figure class="comparison" data-comparing>
+            <div class="comparison-controls">
+                <div class="comparison-action">
+                    <button type="button" class="compare" aria-controls="comparison-corner" aria-keyshortcuts="S" aria-describedby="compare-shortcut"><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> difference</span></span><kbd aria-hidden="true">S</kbd></button>
+                    <span class="compare-tooltip" id="compare-shortcut" role="tooltip">press S to toggle</span>
+                </div>
+            </div>
             <div class="comparison-stage">
             <svg id="comparison-corner" viewBox="0 -24 648 456" role="img" tabindex="0" aria-label="A large squircle and a simplified phone home screen, with ordinary rounded corners behind the smoothed shapes for comparison." aria-describedby="comparison-lens-help">
                 <defs>
@@ -89,20 +95,14 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
             </svg>
             </div>
             <span id="comparison-lens-help" class="visually-hidden">Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.</span>
-            <div class="comparison-controls">
-                <div class="comparison-action">
-                    <button type="button" class="compare" aria-controls="comparison-corner" aria-keyshortcuts="D" aria-describedby="compare-shortcut"><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> difference</span></span><kbd aria-hidden="true">D</kbd></button>
-                    <span class="compare-tooltip" id="compare-shortcut" role="tooltip">press D to toggle</span>
-                </div>
-            </div>
         </figure>
 
         <figure class="render" aria-labelledby="light-shadow-title" data-comparing>
             <div class="render-header">
                 <h2 id="light-shadow-title">Light and shadow</h2>
                 <div class="comparison-action render-action">
-                    <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="true" aria-keyshortcuts="D" aria-describedby="render-shortcut" hidden><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> smoothing</span></span><kbd aria-hidden="true">D</kbd></button>
-                    <span class="compare-tooltip" id="render-shortcut" role="tooltip">press D to toggle</span>
+                    <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="true" aria-keyshortcuts="S" aria-describedby="render-shortcut" hidden><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> smoothing</span></span><kbd aria-hidden="true">S</kbd></button>
+                    <span class="compare-tooltip" id="render-shortcut" role="tooltip">press S to toggle</span>
                 </div>
             </div>
             <div class="render-stage" id="light-shadow-stage">

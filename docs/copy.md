@@ -109,9 +109,9 @@ show difference
 
 A large squircle and a simplified phone home screen, with ordinary rounded corners behind the smoothed shapes for comparison.
 
-D
+S
 
-press D to toggle
+press S to toggle
 
 Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.
 
