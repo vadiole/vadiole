@@ -1,6 +1,7 @@
 import { squircle, squircleClip, squirclePath } from "./squircle.js";
 import "./squircle-comparison.js";
 import "./squircle-render.js";
+import "./squircle-sizes.js";
 
 const W = 320;
 const SIZE = 1000;
@@ -88,6 +89,8 @@ const figure = document.querySelector(".figure");
 const svg = figure.querySelector("svg.corner");
 const slider = figure.querySelector("#smoothing");
 const output = figure.querySelector("output");
+const edgePosition = figure.querySelector("#edge-position");
+const edgeOutput = figure.querySelector('output[for="edge-position"]');
 
 let vw = config.width;
 const len = p => p.k * state.r * SCALE * vw / config.width;
@@ -113,6 +116,9 @@ const fig = {};
     fig.needles = node(svg, "path", { class: "needle" });
     fig.tip = node(svg, "path", { class: "tip" });
     fig.outline = node(svg, "path", { class: "outline" });
+    fig.probeLine = node(svg, "path", { class: "probe-line" });
+    fig.probe = node(svg, "circle", { class: "probe-dot", r: 3 });
+    fig.probeHit = node(svg, "circle", { class: "probe-hit", r: 22 });
     fig.fadeX = node(svg, "rect", { class: "fade", style: "fill: url(#fade-x)" });
     fig.fadeY = node(svg, "rect", { class: "fade", style: "fill: url(#fade-y)" });
     fig.handle = node(svg, "g", { class: "handle", tabindex: 0, role: "slider", "aria-label": "radius", "aria-valuemin": 2 });
@@ -139,6 +145,12 @@ function draw() {
     const vh = vw / ASPECT, vx = W - config.ax * vw, vy = -config.ay * vh;
     const pts = outline(r, s, vx - 60, vy + vh + 60);
     const tips = pts.map(tip);
+    const probe = pts[Math.round(Number(edgePosition.value) / 100 * (pts.length - 1))];
+    fig.probeLine.setAttribute("d", line([[probe.x, probe.y], tip(probe)]));
+    setAttrs(fig.probe, { cx: probe.x, cy: probe.y, r: 4 * vw / svg.clientWidth });
+    setAttrs(fig.probeHit, { cx: probe.x, cy: probe.y, r: 22 * vw / svg.clientWidth });
+    edgeOutput.value = `${edgePosition.value}%`;
+    edgePosition.style.setProperty("--p", `${edgePosition.value}%`);
     fig.outline.setAttribute("d", line(pts.map(p => [p.x, p.y])));
     fig.tip.setAttribute("d", line(tips));
     fig.needles.setAttribute("d", spaced(pts, 2.4).filter(p => len(p) > 0.1).map(p => `M${n(p.x)} ${n(p.y)}L${tip(p).map(n).join(" ")}`).join(""));
@@ -197,6 +209,27 @@ document.addEventListener("keydown", e => {
     cancelAnimationFrame(tween);
     state.s = index / 10;
     render();
+});
+
+edgePosition.addEventListener("input", render);
+fig.probeHit.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    fig.probeHit.setPointerCapture(event.pointerId);
+});
+fig.probeHit.addEventListener("pointermove", event => {
+    if (!fig.probeHit.hasPointerCapture(event.pointerId)) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const box = svg.viewBox.baseVal;
+    const pts = outline(state.r, state.s, box.x - 60, box.y + box.height + 60);
+    let closest = 0;
+    for (let i = 1; i < pts.length; i++) {
+        if (Math.hypot(pts[i].x - point.x, pts[i].y - point.y) < Math.hypot(pts[closest].x - point.x, pts[closest].y - point.y)) closest = i;
+    }
+    edgePosition.value = closest / (pts.length - 1) * 100;
+    render();
+});
+fig.probeHit.addEventListener("pointerup", event => {
+    if (fig.probeHit.hasPointerCapture(event.pointerId)) fig.probeHit.releasePointerCapture(event.pointerId);
 });
 
 slider.addEventListener("pointerdown", () => cancelAnimationFrame(tween));
@@ -277,17 +310,38 @@ for (const span of document.querySelectorAll("[data-smoothing]")) {
     button.addEventListener("click", () => animateTo("s", Number(span.dataset.smoothing)));
 }
 
-document.querySelectorAll("[data-draft]").forEach(p => {
-    const key = `squircle-draft-${p.dataset.draft}`;
+const draftStatus = document.querySelector("#draft-status");
+const drafts = [...document.querySelectorAll("[data-draft]")];
+for (const element of drafts) {
+    const key = `squircle-draft-${element.dataset.draft}`;
+    element.setAttribute("contenteditable", "plaintext-only");
+    element.setAttribute("aria-label", `Draft: ${element.textContent.trim().slice(0, 80)}`);
     try {
         const saved = localStorage.getItem(key);
-        if (saved !== null) p.innerHTML = saved;
-    } catch {}
-    p.addEventListener("input", () => {
+        if (saved !== null) element.innerHTML = saved;
+    } catch {
+        draftStatus.textContent = "Browser storage is unavailable. Export drafts to keep your edits.";
+    }
+    element.addEventListener("input", () => {
         try {
-            localStorage.setItem(key, p.innerHTML);
-        } catch {}
+            localStorage.setItem(key, element.innerHTML);
+            draftStatus.textContent = "Draft saved in this browser only. Export drafts to keep a file.";
+        } catch {
+            draftStatus.textContent = "Could not save in this browser. Export drafts to keep your edits.";
+        }
     });
+}
+
+const exportDrafts = document.querySelector("#export-drafts");
+exportDrafts.hidden = false;
+exportDrafts.addEventListener("click", () => {
+    const content = Object.fromEntries(drafts.map(element => [element.dataset.draft, element.innerHTML]));
+    const url = URL.createObjectURL(new Blob([JSON.stringify(content, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "squircle-drafts.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 for (const block of document.querySelectorAll(".prompt")) {

@@ -398,7 +398,22 @@ void main() {
         if (!drag && e.pointerType === "mouse") hoverTo(null);
     });
 
+    const lightPosition = document.querySelector("#light-position");
+    const lightOutput = document.querySelector('output[for="light-position"]');
+    document.querySelector(".light-control").hidden = false;
+    let manualLight = false;
+    lightPosition.addEventListener("input", () => {
+        manualLight = true;
+        cancelAnimationFrame(hoverFrame);
+        view.lightYaw = Number(lightPosition.value);
+        view.lightPitch = 0;
+        lightOutput.value = `${lightPosition.value}°`;
+        lightPosition.style.setProperty("--p", `${(Number(lightPosition.value) + 60) / 120 * 100}%`);
+        render();
+    });
+
     function hoverTo(e) {
+        if (manualLight) return;
         if (e) {
             const box = stage.getBoundingClientRect();
             const x = clamp((e.clientX - box.left) / box.width * 2 - 1, 1);
@@ -427,6 +442,8 @@ void main() {
     document.addEventListener("themechange", render);
     canvas.addEventListener("webglcontextlost", () => {
         delete figure.dataset.ready;
+        document.querySelector(".light-control").hidden = true;
+        compare.hidden = true;
         syncFallback();
     });
 }

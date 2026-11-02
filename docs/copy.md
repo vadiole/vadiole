@@ -128,6 +128,44 @@ ios
 
 Radius {value}
 
+### Squircle reorganization draft
+
+All added copy below is a draft. Existing opening, demo introduction, requirements, and agent prompt stay unchanged. Reading order: opening → comparison → curvature → light → sizes → integration. Page prose and headings are editable; browser edits are local drafts, not changes to this file.
+
+See the difference
+
+The difference is easiest to see where a straight edge starts to bend. Compare the outlines, then look at the same corners on the phone.
+
+Hover or tap a shape to magnify. Toggle the difference to compare ordinary rounded corners with smoothed corners.
+
+What changes at the corner?
+
+A circular corner goes straight from a flat edge to a curve with a fixed radius. Smoothing adds a transition between them. The edge starts bending earlier, so the change is less abrupt.
+
+The short lines show how much the outline bends at each point. Longer lines mean more curvature. Move the point along the edge to inspect it.
+
+Drag the radius handle to change the size of the corner. Use the smoothing slider to change how it meets the straight edge.
+
+Light and shadow
+
+An outline shows where the edge is. Light gives another view of how it bends. Compare the highlight around the corner with smoothing on and off.
+
+Move the light with the slider, or drag the slab to inspect it from another angle.
+
+Try it at different sizes
+
+Smoothing needs room along the edges. When the corners run out of space, this implementation reduces it. A pill stays a pill.
+
+Choose an icon, card, or button, then change its width. The dashed outline shows ordinary rounded corners at the same radius. The solid outline shows the smoothed shape.
+
+Use it in a project
+
+Choose an implementation for the web, Jetpack Compose, or android views on github. Each lives in a single file.
+
+On the web, clipping also cuts off shadows and outlines. Put those on a wrapper, or draw the shape with SVG.
+
+Draft controls and labels: Draft copy · click any paragraph or heading to edit. Changes are saved in this browser only. / Export drafts / Point along edge / Light position / Shape / Icon / Card / Button / Width / Radius / Smoothing / Requested {value}% · available {value}% / Ordinary / Smoothed
+
 ## photos.html
 
 title: Dimitri / photos

@@ -24,32 +24,15 @@
 <body>
     <main class="sheet">
         <h1><a href="/">Dimitri</a> <span class="sep" aria-hidden="true">/</span> <span>squircle</span></h1>
-        <p>Who doesn't like it when things look smooth and natural?</p>
+        <p contenteditable="true" data-draft="opening">Who doesn't like it when things look smooth and natural?</p>
 
-        <p>For my projects, I wanted a squircle implementation that:</p>
-        <ul>
-            <li>Matches <a href="https://www.figma.com/blog/desperately-seeking-squircles" target="_blank" rel="noopener noreferrer">Figma</a> and <a href="https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous" target="_blank" rel="noopener noreferrer">iOS</a></li>
-            <li>Works on android and the web</li>
-            <li>Is contained in a single file</li>
-            <li>Has optimized performance</li>
-        </ul>
+        <div class="draft-tools"><p id="draft-status">Draft copy · click any paragraph or heading to edit. Changes are saved in this browser only.</p><button class="inline" id="export-drafts" type="button" hidden>Export drafts</button></div>
+        <noscript><p>JavaScript is off. The explanations and source links still work, but interactive demos and draft saving need JavaScript.</p></noscript>
+        <section class="chapter" aria-labelledby="difference-title">
+        <h2 contenteditable="true" data-draft="difference-title" id="difference-title">See the difference</h2>
+        <p contenteditable="true" data-draft="demo-intro">Play with the interactive examples below to feel the difference. It's subtle but visible. I had fun building them, and even more fun playing with them.</p>
 
-        <p>Now for a new project, I just paste this prompt to my agent:</p>
-        <div class="prompt">
-            <pre><code>Let's use squircles for all the rounded corners in this project.
-Pick and integrate an implementation from <a href="https://github.com/vadiole/squircle">github.com/vadiole/squircle</a>.</code></pre>
-            <button type="button" class="copy" aria-label="Copy prompt" hidden>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <g class="icon-copy"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2"/><path d="M10.75 5.25V4.25a2 2 0 0 0-2-2h-4.5a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1"/></g>
-                    <path class="icon-check" d="M3.25 8.5l3 3 6.5-7"/>
-                </svg>
-            </button>
-            <span class="visually-hidden" role="status"></span>
-        </div>
-
-        <h2>Demo</h2>
-        <p>Play with the interactive examples below to feel the difference. It's subtle but visible. I had fun building them, and even more fun playing with them.</p>
-
+        <p contenteditable="true" data-draft="difference-intro">The difference is easiest to see where a straight edge starts to bend. Compare the outlines, then look at the same corners on the phone.</p>
         <figure class="comparison" data-comparing>
             <div class="comparison-controls">
                 <div class="comparison-action">
@@ -97,14 +80,40 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
             <span id="comparison-lens-help" class="visually-hidden">Hover or tap the shapes to magnify. Press Enter to toggle the magnifier, use arrow keys to move it, and Escape to close.</span>
         </figure>
 
+        <p contenteditable="true" data-draft="difference-help">Hover or tap a shape to magnify. Toggle the difference to compare ordinary rounded corners with smoothed corners.</p>
+        </section>
+        <section class="chapter" aria-labelledby="curvature-title">
+        <h2 contenteditable="true" data-draft="curvature-title" id="curvature-title">What changes at the corner?</h2>
+        <p contenteditable data-draft="curvature-intro" role="textbox" aria-label="Curvature introduction" aria-multiline="true">A circular corner goes straight from a flat edge to a curve with a fixed radius. Smoothing adds a transition between them. The edge starts bending earlier, so the change is less abrupt.</p>
+
+        <p contenteditable="true" data-draft="curvature-reading">The short lines show how much the outline bends at each point. Longer lines mean more curvature. Move the point along the edge to inspect it.</p>
+        <figure class="figure">
+            <svg class="corner" viewBox="70 -50 300 187.5" role="img"></svg>
+            <div class="control">
+                <label for="smoothing">Smoothing</label>
+                <output for="smoothing" aria-hidden="true"></output>
+                <div class="smoothing-slider">
+                    <span class="smoothing-marker" data-smoothing="0.6">ios</span>
+                    <input id="smoothing" type="range" min="0" max="1" step="0.01">
+                </div>
+            </div>
+            <div class="control"><label for="edge-position">Point along edge</label><output for="edge-position">50%</output><input id="edge-position" type="range" min="0" max="100" value="50"></div>
+        </figure>
+
+        <p contenteditable data-draft="0" role="textbox" aria-label="Description and explanation of controls" aria-multiline="true">Drag the radius handle to change the size of the corner. Use the smoothing slider to change how it meets the straight edge.</p>
+
+        </section>
+
+        <section class="chapter" aria-labelledby="light-shadow-title">
         <figure class="render" aria-labelledby="light-shadow-title" data-comparing>
             <div class="render-header">
-                <h2 id="light-shadow-title">Light and shadow</h2>
+                <h2 id="light-shadow-title" contenteditable="true" data-draft="light-title">Light and shadow</h2>
                 <div class="comparison-action render-action">
                     <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="true" aria-keyshortcuts="S" aria-describedby="render-shortcut" hidden><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> smoothing</span></span><kbd aria-hidden="true">S</kbd></button>
                     <span class="compare-tooltip" id="render-shortcut" role="tooltip">press S to toggle</span>
                 </div>
             </div>
+            <p contenteditable="true" data-draft="light-intro">An outline shows where the edge is. Light gives another view of how it bends. Compare the highlight around the corner with smoothing on and off.</p>
             <div class="render-stage" id="light-shadow-stage">
                 <picture>
                     <source srcset="asset/squircle-slab-dark.avif" type="image/avif" media="(prefers-color-scheme: dark)" data-scheme="dark">
@@ -116,23 +125,56 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
             </div>
         </figure>
 
-        <p contenteditable data-draft="curvature-intro" role="textbox" aria-label="Curvature introduction" aria-multiline="true">Curvature introduction</p>
+        <div class="control light-control" hidden><label for="light-position">Light position</label><output for="light-position">0°</output><input id="light-position" type="range" min="-60" max="60" value="0"></div>
+        <p contenteditable="true" data-draft="light-help">Move the light with the slider, or drag the slab to inspect it from another angle.</p>
+        </section>
 
-        <figure class="figure">
-            <svg class="corner" viewBox="70 -50 300 187.5" role="img"></svg>
-            <div class="control">
-                <label for="smoothing">Smoothing</label>
-                <output for="smoothing" aria-hidden="true"></output>
-                <div class="smoothing-slider">
-                    <span class="smoothing-marker" data-smoothing="0.6">ios</span>
-                    <input id="smoothing" type="range" min="0" max="1" step="0.01">
+        <section class="chapter" aria-labelledby="sizes-title">
+            <h2 contenteditable="true" data-draft="sizes-title" id="sizes-title">Try it at different sizes</h2>
+            <p contenteditable="true" data-draft="sizes-intro">Smoothing needs room along the edges. When the corners run out of space, this implementation reduces it. A pill stays a pill.</p>
+            <p contenteditable="true" data-draft="sizes-help">Choose an icon, card, or button, then change its width. The dashed outline shows ordinary rounded corners at the same radius. The solid outline shows the smoothed shape.</p>
+            <figure class="size-demo">
+                <svg viewBox="0 0 640 320" role="img" aria-label="Ordinary and smoothed corners on the same shape">
+                    <path class="size-fill" transform="translate(192 32)" d="M0 89.6C0 58.237 0 42.556 6.104 30.577A56 56 0 0 1 30.577 6.104C42.556 0 58.237 0 89.6 0L166.4 0C197.763 0 213.444 0 225.423 6.104A56 56 0 0 1 249.896 30.577C256 42.556 256 58.237 256 89.6L256 166.4C256 197.763 256 213.444 249.896 225.423A56 56 0 0 1 225.423 249.896C213.444 256 197.763 256 166.4 256L89.6 256C58.237 256 42.556 256 30.577 249.896A56 56 0 0 1 6.104 225.423C0 213.444 0 197.763 0 166.4Z"/>
+                    <path class="size-ordinary" transform="translate(192 32)" d="M0 56A56 56 0 0 1 56 0L200 0A56 56 0 0 1 256 56L256 200A56 56 0 0 1 200 256L56 256A56 56 0 0 1 0 200Z"/>
+                    <path class="size-smoothed" transform="translate(192 32)" d="M0 89.6C0 58.237 0 42.556 6.104 30.577A56 56 0 0 1 30.577 6.104C42.556 0 58.237 0 89.6 0L166.4 0C197.763 0 213.444 0 225.423 6.104A56 56 0 0 1 249.896 30.577C256 42.556 256 58.237 256 89.6L256 166.4C256 197.763 256 213.444 249.896 225.423A56 56 0 0 1 225.423 249.896C213.444 256 197.763 256 166.4 256L89.6 256C58.237 256 42.556 256 30.577 249.896A56 56 0 0 1 6.104 225.423C0 213.444 0 197.763 0 166.4Z"/>
+                </svg>
+                <div class="demo-controls" hidden>
+                    <label class="preset-label" for="size-preset">Shape <select id="size-preset"><option value="icon">Icon</option><option value="card">Card</option><option value="button">Button</option></select></label>
+                    <div class="control"><label for="size-width">Width</label><output for="size-width"></output><input id="size-width" type="range" min="48" max="560" value="256"></div>
+                    <div class="control"><label for="size-radius">Radius</label><output for="size-radius"></output><input id="size-radius" type="range" min="0" max="160" value="56"></div>
+                    <div class="control"><label for="size-smoothing">Smoothing</label><output for="size-smoothing"></output><input id="size-smoothing" type="range" min="0" max="100" value="60"></div>
+                    <p class="demo-note" id="size-budget"></p>
                 </div>
-            </div>
-        </figure>
+            </figure>
+        </section>
 
-        <p contenteditable data-draft="0" role="textbox" aria-label="Description and explanation of controls" aria-multiline="true">Description and explanation of controls</p>
+        <section class="chapter" aria-labelledby="integration-title">
+        <h2 contenteditable="true" data-draft="integration-title" id="integration-title">Use it in a project</h2>
+        <p contenteditable="true" data-draft="requirements-intro">For my projects, I wanted a squircle implementation that:</p>
+        <ul>
+            <li contenteditable="true" data-draft="requirement-match">Matches <a href="https://www.figma.com/blog/desperately-seeking-squircles" target="_blank" rel="noopener noreferrer">Figma</a> and <a href="https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous" target="_blank" rel="noopener noreferrer">iOS</a></li>
+            <li contenteditable="true" data-draft="requirement-platforms">Works on android and the web</li>
+            <li contenteditable="true" data-draft="requirement-file">Is contained in a single file</li>
+            <li contenteditable="true" data-draft="requirement-performance">Has optimized performance</li>
+        </ul>
 
-        <p contenteditable data-draft="1" role="textbox" aria-label="Full code" aria-multiline="true">Full code</p>
+        <p contenteditable="true" data-draft="prompt-intro">Now for a new project, I just paste this prompt to my agent:</p>
+        <div class="prompt">
+            <pre><code contenteditable="true" data-draft="prompt">Let's use squircles for all the rounded corners in this project.
+Pick and integrate an implementation from <a href="https://github.com/vadiole/squircle">github.com/vadiole/squircle</a>.</code></pre>
+            <button type="button" class="copy" aria-label="Copy prompt" hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <g class="icon-copy"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2"/><path d="M10.75 5.25V4.25a2 2 0 0 0-2-2h-4.5a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1"/></g>
+                    <path class="icon-check" d="M3.25 8.5l3 3 6.5-7"/>
+                </svg>
+            </button>
+            <span class="visually-hidden" role="status"></span>
+        </div>
+
+        <p contenteditable="true" data-draft="1">Choose an implementation for the web, Jetpack Compose, or android views on <a href="https://github.com/vadiole/squircle">github</a>. Each lives in a single file.</p>
+        <p contenteditable="true" data-draft="web-caveat">On the web, clipping also cuts off shadows and outlines. Put those on a wrapper, or draw the shape with SVG.</p>
+        </section>
     </main>
 
     <script type="module" src="squircle-page.js"></script>
