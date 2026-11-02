@@ -381,10 +381,31 @@
 }
 
 .render-compare {
-    justify-content: center;
+    justify-content: flex-end;
     min-width: 11.25rem;
+    min-height: 2.75rem;
+    margin-inline-start: auto;
     padding-inline: 0.875rem;
-    border-color: var(--rail);
+    border-color: transparent;
+}
+
+.render-compare::before {
+    content: "";
+    position: absolute;
+    inset: 0.375rem -1px;
+    z-index: -1;
+    border: 1px solid var(--rail);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.render-compare .compare-label {
+    flex: none;
+    text-align: right;
+}
+
+.render-compare:active::before {
+    background: var(--hover);
 }
 
 .render-compare[hidden] {
@@ -397,7 +418,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .render-compare:hover {
+    .render-compare:hover::before {
         border-color: var(--underline);
         background: var(--hover);
     }
