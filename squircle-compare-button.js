@@ -56,12 +56,11 @@ export function setupCompareButton(figure, onToggle) {
             const x = before[0].left - after[0].left;
             const timing = { duration: 120, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };
             buttonAnimations = [
-                compare.animate({ transform: [`translate3d(${x}px, 0, 0)`, "translate3d(0, 0, 0)"] }, timing),
-                buttonSurface.animate({ transform: [`scaleX(${before[0].width / after[0].width})`, "scaleX(1)"] }, timing),
+                buttonSurface.animate({ transform: [`translate3d(${x}px, 0, 0) scaleX(${before[0].width / after[0].width})`, "translate3d(0, 0, 0) scaleX(1)"] }, timing),
                 ...[compareVerb, compareObject, keycap].map((node, i) => {
                     const index = i === 2 ? 2 : 1;
                     return node.animate({
-                        transform: [`translate3d(${before[index].left - after[index].left - x}px, 0, 0)`, "translate3d(0, 0, 0)"],
+                        transform: [`translate3d(${before[index].left - after[index].left}px, 0, 0)`, "translate3d(0, 0, 0)"],
                     }, timing);
                 }),
                 currentWord.animate({ opacity: [0, 1] }, timing),
