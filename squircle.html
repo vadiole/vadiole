@@ -100,7 +100,10 @@ Pick and integrate an implementation from <a href="https://github.com/vadiole/sq
         <figure class="render" aria-labelledby="light-shadow-title">
             <div class="render-header">
                 <h2 id="light-shadow-title">Light and shadow</h2>
-                <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="false" aria-keyshortcuts="D" hidden><span class="compare-label">show difference</span><kbd aria-hidden="true">D</kbd></button>
+                <div class="comparison-action render-action">
+                    <button type="button" class="compare render-compare" aria-controls="light-shadow-stage" aria-pressed="false" aria-keyshortcuts="D" aria-describedby="render-shortcut" hidden><span class="compare-label"><span class="compare-verb">show</span><span class="compare-object"> difference</span></span><kbd aria-hidden="true">D</kbd></button>
+                    <span class="compare-tooltip" id="render-shortcut" role="tooltip">press D to toggle</span>
+                </div>
             </div>
             <div class="render-stage" id="light-shadow-stage">
                 <picture>

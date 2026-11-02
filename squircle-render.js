@@ -1,4 +1,5 @@
 import { squircle } from "./squircle.js";
+import { setupCompareButton } from "./squircle-compare-button.js";
 
 const SCENE = {
     slab: { size: 2, radius: 0.5, height: 0.42, smoothing: 0.6 },
@@ -420,18 +421,7 @@ void main() {
     }
 
     compare.hidden = false;
-    compare.addEventListener("click", () => {
-        const active = figure.toggleAttribute("data-comparing");
-        compare.querySelector(".compare-label").textContent = active ? "hide difference" : "show difference";
-        compare.setAttribute("aria-pressed", String(active));
-        render();
-    });
-    document.addEventListener("keydown", e => {
-        if (e.key.toLowerCase() !== "d" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
-        if (e.target.isContentEditable || e.target.closest?.('input:not([type="range"]), textarea, select, [role="textbox"]')) return;
-        e.preventDefault();
-        compare.click();
-    });
+    setupCompareButton(figure, render);
     new ResizeObserver(render).observe(canvas);
     prefersDark.addEventListener("change", render);
     document.addEventListener("themechange", render);
