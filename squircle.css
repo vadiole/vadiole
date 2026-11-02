@@ -382,7 +382,7 @@
 
 .render-compare {
     justify-content: center;
-    min-width: 9.25rem;
+    min-width: 11.25rem;
     padding-inline: 0.875rem;
     border-color: var(--rail);
 }
@@ -441,6 +441,10 @@
         min-width: 0;
         padding-inline: 0.5rem;
         font-size: 0.875rem;
+    }
+
+    .render-compare kbd {
+        display: none;
     }
 
     .render-stage {
