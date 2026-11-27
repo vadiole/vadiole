@@ -15,7 +15,7 @@
  * @param {number} height
  * @param {number | DOMPointInit | (number | DOMPointInit)[]} [radii] 1–4 radii in the same order as `roundRect`. Corners are circular, so `{x, y}` uses `x`.
  * @param {number} [smoothing] Figma's corner smoothing, from 0 to 1. 0 is a plain rounded rectangle, 0.6 is close to iOS.
- * Smoothing needs room along the edges, so it's reduced on crowded corners and a pill stays a pill.
+ * Smoothing needs room along the edges, so each side of a corner gets as much as fits: a pill is smoothed along its long sides, where Figma keeps it plain.
  */
 export function squircle(path, x, y, width, height, radii = 0, smoothing = 0.6) {
     if (!(smoothing >= 0 && smoothing <= 1)) throw new RangeError("smoothing must be from 0 to 1");
@@ -25,10 +25,10 @@ export function squircle(path, x, y, width, height, radii = 0, smoothing = 0.6) 
     if (height < 0) [y, height, topLeft, topRight, bottomRight, bottomLeft] = [y + height, -height, bottomLeft, bottomRight, topRight, topLeft];
     const scale = Math.min(1, fit(width, topLeft + topRight), fit(height, topRight + bottomRight), fit(width, bottomRight + bottomLeft), fit(height, bottomLeft + topLeft));
     const [r0, r1, r2, r3] = [topLeft * scale, topRight * scale, bottomRight * scale, bottomLeft * scale];
-    corner(path, 0, x, y, r0, Math.min(share(height, r0, r3), share(width, r0, r1)), smoothing);
-    corner(path, 1, x + width, y, r1, Math.min(share(width, r1, r0), share(height, r1, r2)), smoothing);
-    corner(path, 2, x + width, y + height, r2, Math.min(share(height, r2, r1), share(width, r2, r3)), smoothing);
-    corner(path, 3, x, y + height, r3, Math.min(share(width, r3, r2), share(height, r3, r0)), smoothing);
+    corner(path, 0, x, y, r0, share(height, r0, r3), share(width, r0, r1), smoothing);
+    corner(path, 1, x + width, y, r1, share(width, r1, r0), share(height, r1, r2), smoothing);
+    corner(path, 2, x + width, y + height, r2, share(height, r2, r1), share(width, r2, r3), smoothing);
+    corner(path, 3, x, y + height, r3, share(width, r3, r2), share(height, r3, r0), smoothing);
     path.closePath();
 }
 
@@ -112,46 +112,51 @@ function clipRadii(element, { width, height, radii }) {
 }
 
 const INWARD = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const MAX_RADIUS = 2 ** 1021;
 
-function corner(path, index, cornerX, cornerY, radius, budget, smoothing) {
-    const r = Math.min(radius, budget);
+function corner(path, index, cornerX, cornerY, radius, startBudget, endBudget, smoothing) {
+    const r = Math.min(radius, startBudget, endBudget);
     if (r <= 0) return index ? path.lineTo(cornerX, cornerY) : path.moveTo(cornerX, cornerY);
     const [ix, iy] = INWARD[index];
-    const s = Math.min(smoothing, budget / r - 1);
-    const p = (1 + s) * r;
-    const angle = Math.PI / 4 * s;
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
-    const tangent = r * sin / (1 + cos);
-    const c = tangent * cos;
-    const d = tangent * sin;
-    const b = (p - r * (cos - sin) - c - d) / 3;
-    const a = 2 * b;
-    const startX = cornerX - p * ix;
-    const startY = cornerY - p * iy;
-    const endX = cornerX - p * iy;
-    const endY = cornerY + p * ix;
+    const s1 = Math.min(smoothing, startBudget / r - 1);
+    const s2 = Math.min(smoothing, endBudget / r - 1);
+    const t1 = Math.tan(Math.PI / 8 * s1);
+    const t2 = s2 === s1 ? t1 : Math.tan(Math.PI / 8 * s2);
+    const sin = 2 * t1 / (1 + t1 * t1);
+    const b1 = r * (s1 + t1);
+    const a1 = b1 * 2 / 3;
+    const c = r * (s1 + sin);
+    const d = r * t1 * sin;
+    const b2 = r * (s2 + t2);
+    const a2 = b2 * 2 / 3;
+    const startX = cornerX - (r + r * s1) * ix;
+    const startY = cornerY - (r + r * s1) * iy;
+    const endX = cornerX - (r + r * s2) * iy;
+    const endY = cornerY + (r + r * s2) * ix;
     index ? path.lineTo(startX, startY) : path.moveTo(startX, startY);
-    if (s > 0) path.bezierCurveTo(startX + a * ix, startY + a * iy, startX + (a + b) * ix, startY + (a + b) * iy, startX + (a + b + c) * ix - d * iy, startY + (a + b + c) * iy + d * ix);
-    if (s < 1) {
-        const start = Math.PI * (1 + index / 2) + angle;
-        path.arc(cornerX - r * ix - r * iy, cornerY - r * iy + r * ix, r, start, start + Math.PI / 2 - 2 * angle);
+    if (s1 > 0) path.bezierCurveTo(startX + a1 * ix, startY + a1 * iy, startX + b1 * ix, startY + b1 * iy, startX + c * ix - d * iy, startY + c * iy + d * ix);
+    if (s1 + s2 < 2) {
+        const start = Math.PI * (1 + index / 2);
+        path.arc(cornerX - r * ix - r * iy, cornerY - r * iy + r * ix, r, start + Math.PI / 4 * s1, start + Math.PI / 4 * (2 - s2));
     }
-    if (s > 0) path.bezierCurveTo(endX + (a + b) * iy, endY - (a + b) * ix, endX + a * iy, endY - a * ix, endX, endY);
+    if (s2 > 0) path.bezierCurveTo(endX + b2 * iy, endY - b2 * ix, endX + a2 * iy, endY - a2 * ix, endX, endY);
 }
 
 function expand(radii) {
     const list = Array.isArray(radii) ? radii : [radii];
     const a = radiusAt(list, 0), b = radiusAt(list, 1) ?? a, c = radiusAt(list, 2) ?? a, d = radiusAt(list, 3) ?? b;
-    if (list.length < 1 || list.length > 4) throw new RangeError("radii must have 1 to 4 values");
+    if (list.length < 1 || list.length > 4) {
+        for (let i = 4; i < list.length; i++) radiusAt(list, i);
+        throw new RangeError("radii must have 1 to 4 values");
+    }
     if (invalid(a) || invalid(b) || invalid(c) || invalid(d)) throw new RangeError("radii must be non-negative numbers");
     return [a, b, c, d];
 }
 
 function radiusAt(list, index) {
-    if (!(index in list)) return undefined;
-    const r = list[index];
-    return Number(typeof r === "object" && r !== null ? r.x ?? 0 : r);
+    if (index >= list.length) return undefined;
+    const r = list[index] ?? 0;
+    return Math.min(Number(typeof r === "object" ? r.x ?? 0 : r), MAX_RADIUS);
 }
 
 function invalid(r) {
