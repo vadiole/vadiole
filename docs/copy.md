@@ -18,7 +18,10 @@ Now taking a break from work.
 
 Projects
 
-[bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
+[coma](https://github.com/vadiole/coma)
+phone lock timer
+
+[bugged](https://github.com/vadiole/bugged)
 link cleaner
 
 [boing](https://play.google.com/store/apps/details?id=vadiole.boing)
