@@ -132,7 +132,12 @@ body:has(.gallery) {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 1280 / 853;
     color: transparent;
+}
+
+.print.tall img {
+    aspect-ratio: 853 / 1280;
 }
 
 .light {

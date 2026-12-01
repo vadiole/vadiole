@@ -154,6 +154,7 @@ function loaded(print) {
     if (!img.waiting) {
         img.waiting = true;
         img.addEventListener('load', kick, { once: true });
+        img.addEventListener('error', kick, { once: true });
     }
     return false;
 }
