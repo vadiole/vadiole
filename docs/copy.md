@@ -18,11 +18,11 @@ Now taking a break from work.
 
 Projects
 
-[coma](https://github.com/vadiole/coma)
-phone lock timer
-
 [bugged](https://github.com/vadiole/bugged)
 link cleaner
+
+[coma](https://github.com/vadiole/coma)
+phone lock timer
 
 [boing](https://play.google.com/store/apps/details?id=vadiole.boing)
 realistic fidget ball
