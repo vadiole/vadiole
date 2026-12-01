@@ -119,6 +119,7 @@ body:has(.gallery) {
     z-index: 3;
     display: block;
     background: center / cover;
+    text-decoration: none;
     box-shadow:
         0
         calc(var(--shadow-y-l) + (var(--shadow-y-d) - var(--shadow-y-l)) * var(--is-dark))
@@ -131,6 +132,7 @@ body:has(.gallery) {
     display: block;
     width: 100%;
     height: auto;
+    color: transparent;
 }
 
 .light {
