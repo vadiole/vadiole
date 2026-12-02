@@ -18,7 +18,7 @@ Now taking a break from work.
 
 Projects
 
-[bugged](https://github.com/vadiole/bugged)
+[bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
 link cleaner
 
 [coma](https://github.com/vadiole/coma)
