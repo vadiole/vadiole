@@ -168,3 +168,20 @@ To clean links you copy, the app uses Android's Accessibility service. It looks 
 The app stores your browser choice and the number of links it has cleaned. Clear the app's storage or uninstall it to remove them.
 
 For privacy questions, write to [bugged@vadiole.me](mailto:bugged@vadiole.me).
+
+## coma/privacy-policy.html
+
+title: Dimitri / coma / privacy policy
+description: Privacy policy for Coma.
+og:title: Dimitri / coma / privacy policy
+og:description: Privacy policy for Coma.
+
+[Dimitri](/) / coma / privacy policy
+
+Coma by [vadiole](https://play.google.com/store/apps/dev?id=4763171503902347202) has no ads or analytics and no internet access, so nothing leaves your phone.
+
+To lock the screen, the app uses Android's device admin. You can turn it off in your phone's settings, under device admin apps.
+
+The app stores your settings, widgets and locks. Clear the app's storage or uninstall it to remove them.
+
+For privacy questions, write to [coma@vadiole.me](mailto:coma@vadiole.me).
