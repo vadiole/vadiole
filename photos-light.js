@@ -59,19 +59,25 @@ function sign(i) {
     return i % 2 ? 1 : -1;
 }
 
-function draw(print, i, lamp, gap) {
+function measure(print) {
     const photo = photos.get(print);
-    const w = photo.offsetWidth, h = photo.offsetHeight;
+    return {
+        w: photo.offsetWidth, h: photo.offsetHeight,
+        area: print.parentElement.getBoundingClientRect(), own: print.getBoundingClientRect(),
+        oh: print.offsetHeight,
+    };
+}
+
+function build(print, i, lamp, gap, { w, h, area, own, oh }) {
     const fx = phone.matches ? params.lightXM : params.lightX;
     const fy = phone.matches ? params.lightYM : params.lightY;
-    const area = print.parentElement.getBoundingClientRect(), own = print.getBoundingClientRect();
     const s = [sign(i) < 0 ? area.left - own.left - fx : area.right - own.left + fx, fy * h];
     const m = params.margin, soft = params.soft;
     const rect = [[-m, -m], [w + m, -m], [w + m, h + m], [-m, h + m]];
     const shape = hull([s, ...rect]);
     const pad = soft * 1.5;
     const top = -gap / 2;
-    const bottom = print.offsetHeight + gap / 2;
+    const bottom = oh + gap / 2;
     const xs = shape.map((p) => p[0]), ys = shape.map((p) => p[1]);
     const box = {
         x: Math.min(...xs) - pad, y: Math.max(top, Math.min(...ys) - pad),
@@ -123,7 +129,8 @@ function refresh() {
     if (dark) {
         const lamp = lampRGB();
         const gap = parseFloat(getComputedStyle(prints[0].parentElement).rowGap) || 0;
-        prints.forEach((print, i) => draw(print, i, lamp, gap));
+        const sizes = prints.map(measure);
+        prints.forEach((print, i) => build(print, i, lamp, gap, sizes[i]));
         kick();
     } else {
         for (const print of prints) {
