@@ -17,6 +17,7 @@ const photos = new Map(prints.map((print) => [print, print.querySelector('a')]))
 
 const css = (name) => getComputedStyle(root).getPropertyValue(name).trim();
 let dark = false;
+let laid = null;
 
 function lampRGB() {
     const probe = document.createElement('i');
@@ -129,10 +130,12 @@ function refresh() {
     if (dark) {
         const lamp = lampRGB();
         const gap = parseFloat(getComputedStyle(prints[0].parentElement).rowGap) || 0;
+        laid = prints[0].parentElement.getBoundingClientRect();
         const sizes = prints.map(measure);
         prints.forEach((print, i) => build(print, i, lamp, gap, sizes[i]));
         kick();
     } else {
+        laid = null;
         for (const print of prints) {
             print.querySelector('.light')?.remove();
             print.light = null;
@@ -267,7 +270,15 @@ const schedule = () => {
     queued = requestAnimationFrame(refresh);
 };
 
-new ResizeObserver(schedule).observe(prints[0].parentElement);
+let first = true;
+new ResizeObserver(() => {
+    const skip = first && laid && (() => {
+        const r = prints[0].parentElement.getBoundingClientRect();
+        return r.width === laid.width && r.height === laid.height;
+    })();
+    first = false;
+    if (!skip) schedule();
+}).observe(prints[0].parentElement);
 phone.addEventListener('change', schedule);
 darkScheme.addEventListener('change', schedule);
 document.addEventListener('themechange', schedule);
