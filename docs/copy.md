@@ -43,7 +43,7 @@ Things I like
 [everynoise.com](https://everynoise.com/) – the best place to discover new music
 [interfaces.rauno.me](https://interfaces.rauno.me/) – guidelines for good UI
 [github.com/emilkowalski/skills](https://github.com/emilkowalski/skills) – skills to build better UI with agents
-[github.com/vadiole/skills](https://github.com/vadiole/skills) – skills to build higher-quality android apps
+[github.com/vadiole/skills](https://github.com/vadiole/skills) – my skills to build higher-quality android apps
 
 ## people.html
 
