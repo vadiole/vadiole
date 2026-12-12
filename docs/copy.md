@@ -21,7 +21,7 @@ Projects
 [bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
 link cleaner
 
-[coma](https://github.com/vadiole/coma)
+[coma](https://play.google.com/store/apps/details?id=vadiole.coma)
 phone lock timer
 
 [boing](https://play.google.com/store/apps/details?id=vadiole.boing)
