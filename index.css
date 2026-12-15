@@ -320,12 +320,6 @@ a[href^="mailto:"] {
         transition-duration: 60ms, 60ms, 100ms;
     }
 
-    .preview {
-        --contact: rgb(60 50 30 / 8%);
-        border-radius: 27px;
-        box-shadow: 0 4px 6px var(--contact);
-    }
-
     .item.active .preview:hover .phone {
         transform: perspective(2400px) rotateY(var(--ry)) rotateX(var(--rx));
         transition: none;
@@ -379,26 +373,18 @@ a[href^="mailto:"] {
         z-index: -1;
         pointer-events: none;
         background: #3c321e;
-        mask: url("project/shadow-light.webp") center / 100% 100% no-repeat;
-    }
-
-    :root[style*="color-scheme: dark"] .preview {
-        --contact: rgb(0 0 0 / 30%);
+        mask: url("project/shadow-light.webp") center / 100% 100% no-repeat, url("project/contact-light.svg") center / 100% 100% no-repeat;
     }
 
     :root[style*="color-scheme: dark"] .preview::after {
         background: #000;
-        mask-image: url("project/shadow-dark.webp");
+        mask-image: url("project/shadow-dark.webp"), url("project/contact-dark.svg");
     }
 
     @media (prefers-color-scheme: dark) {
-        :root:not([style*="color-scheme: light"]) .preview {
-            --contact: rgb(0 0 0 / 30%);
-        }
-
         :root:not([style*="color-scheme: light"]) .preview::after {
             background: #000;
-            mask-image: url("project/shadow-dark.webp");
+            mask-image: url("project/shadow-dark.webp"), url("project/contact-dark.svg");
         }
     }
 
