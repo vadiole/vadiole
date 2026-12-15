@@ -18,20 +18,20 @@ Now taking a break from work.
 
 Projects
 
-[bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
-link cleaner
-
-[coma](https://play.google.com/store/apps/details?id=vadiole.coma)
-phone lock timer
-
-[boing](https://play.google.com/store/apps/details?id=vadiole.boing)
-realistic fidget ball
+[unicode](https://play.google.com/store/apps/details?id=vadiole.unicode)
+character and emoji explorer
 
 [tremor](https://play.google.com/store/apps/details?id=vadiole.tremor)
 haptic tester for android
 
-[unicode](https://play.google.com/store/apps/details?id=vadiole.unicode)
-character and emoji explorer
+[boing](https://play.google.com/store/apps/details?id=vadiole.boing)
+realistic fidget ball
+
+[coma](https://play.google.com/store/apps/details?id=vadiole.coma)
+phone lock timer
+
+[bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
+link cleaner
 
 Connections
 
