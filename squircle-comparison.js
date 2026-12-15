@@ -13,33 +13,47 @@ function element(tag, attrs, parent) {
     return node;
 }
 
-function shape(x, y, width, height, radius, fill, parent = shapes) {
-    const group = element("g", { transform: `translate(${x} ${y})` }, parent);
-    const smooth = squirclePath(width, height, radius, 0.6);
-    element("path", {
-        class: "comparison-rounded",
-        "fill-rule": "evenodd",
-        d: squirclePath(width, height, radius, 0) + smooth,
-    }, group);
-    element("path", { d: smooth, style: `fill: var(--comparison-${fill})` }, group);
+const smooth = element("path", { style: "fill: var(--comparison-shape)" }, element("g", {}, shapes));
+const rounded = element("path", { class: "comparison-rounded", "fill-rule": "evenodd" }, smooth.parentNode);
+smooth.before(rounded);
+
+const svg = figure.querySelector("#comparison-corner");
+const grid = svg.querySelector(".comparison-grid");
+const bottom = svg.querySelector(".comparison-grid-bottom");
+const minor = svg.querySelector("#comparison-grid");
+const major = svg.querySelector("#comparison-grid-major");
+
+const CELL = 15, MAJOR = 4, WIDTH = 0.85, HEIGHT = 0.4, INSET = 1, HEADER = 1;
+
+function layout() {
+    const width = svg.clientWidth, content = figure.clientWidth;
+    const m = CELL, cell = MAJOR * m, inset = INSET * m;
+    const size = Math.max(1, Math.round((WIDTH * content + 2 * inset) / cell)) * cell - 2 * inset;
+    const header = HEADER * cell;
+    const height = header + Math.max(1, Math.round((inset + HEIGHT * size) / cell)) * cell;
+    const left = Math.round((width - size) / 2);
+    minor.setAttribute("width", m);
+    minor.setAttribute("height", m);
+    minor.firstElementChild.setAttribute("d", `M${m} 0H0V${m}`);
+    major.setAttribute("width", cell);
+    major.setAttribute("height", cell);
+    major.setAttribute("x", ((left - inset) % cell + cell) % cell);
+    major.firstElementChild.setAttribute("width", cell);
+    major.firstElementChild.setAttribute("height", cell);
+    major.lastElementChild.setAttribute("d", `M${cell} 0H0V${cell}`);
+    grid.setAttribute("width", width);
+    grid.setAttribute("height", height);
+    bottom.setAttribute("d", `M0 ${height - 0.5}H${width}`);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.style.aspectRatio = `${width} / ${height}`;
+    figure.style.setProperty("--comparison-header", `${header}px`);
+    smooth.parentNode.setAttribute("transform", `translate(${left} ${header + inset})`);
+    const radius = size * 136 / 583.2, path = squirclePath(size, size, radius, 0.6);
+    smooth.setAttribute("d", path);
+    rounded.setAttribute("d", squirclePath(size, size, radius, 0) + path);
 }
 
-shape(72, 84, 240, 240, 56, "shape");
-const phoneBounds = { x: 38.27, y: 22.55, width: 658, height: 1427.17 };
-const phone = element("g", { transform: `translate(384 24) scale(${168 / 170})` }, shapes);
-function phoneShape(x, y, width, height, radius, fill) {
-    const scale = 170 / phoneBounds.width;
-    shape((x - phoneBounds.x) * scale, (y - phoneBounds.y) * scale, width * scale, height * scale, radius, fill, phone);
-}
-phoneShape(phoneBounds.x, phoneBounds.y, phoneBounds.width, phoneBounds.height, 28, "screen");
-phoneShape(264, 45, 207, 60, 30 * 170 / phoneBounds.width, "dock");
-phoneShape(83.5, 170.42, 267, 267, 12, "app");
-phoneShape(385, 170.42, 267, 267, 12, "app");
-for (let row = 0; row < 4; row++) {
-    for (let col = 0; col < 4; col++) phoneShape(88 + col * 151.5, 495.25 + row * 164, 105.2, 105.2, 8, "app");
-}
-phoneShape(304, 1174, 128, 48, 24 * 170 / phoneBounds.width, "dock");
-phoneShape(65, 1254, 605, 171, 18, "dock");
-for (let col = 0; col < 4; col++) phoneShape(94 + col * 146.5, 1286, 105.2, 105.2, 8, "app");
+layout();
+new ResizeObserver(layout).observe(figure);
 
 addLens(figure);

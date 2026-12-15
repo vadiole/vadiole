@@ -59,10 +59,10 @@ export function addLens(figure) {
 
     function position(animate = false) {
         if (!point) return;
-        const { bounds, scale, size } = geometry || measure();
+        const { scale, size } = geometry || measure();
         const lift = lens.hasAttribute("data-draggable") ? size / 2 + 24 : 0;
-        const x = Math.max(0, Math.min(bounds.width - size, (point.x - view.x) * scale - size / 2));
-        const y = Math.max(lift ? -size : 0, Math.min(bounds.height - size, (point.y - view.y) * scale - size / 2 - lift));
+        const x = (point.x - view.x) * scale - size / 2;
+        const y = (point.y - view.y) * scale - size / 2 - lift;
         lens.toggleAttribute("data-moving", animate && lens.hasAttribute("data-active"));
         lens.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         content.style.transform = `translate3d(${size / 2 - (point.x - view.x) * scale * zoom}px, ${size / 2 - (point.y - view.y) * scale * zoom}px, 0) scale(${zoom / maxZoom})`;
@@ -212,7 +212,8 @@ export function addLens(figure) {
             if (lens.hasAttribute("data-active")) hide();
             else {
                 pinned = true;
-                point = { x: 64, y: 100 };
+                const box = shapes[0].getBBox(), transform = shapes[0].transform.baseVal.consolidate()?.matrix;
+                point = { x: (transform?.e ?? 0) + box.x + box.width * 0.08, y: (transform?.f ?? 0) + box.y + box.width * 0.08 };
                 position();
             }
             return;

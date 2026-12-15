@@ -164,7 +164,7 @@ Choose an implementation for the web, Jetpack Compose, or android views on githu
 
 On the web, clipping also cuts off shadows and outlines. Put those on a wrapper, or draw the shape with SVG.
 
-Draft controls and labels: Draft copy · click any paragraph or heading to edit. Changes are saved in this browser only. / Export drafts / Point along edge / Light position / Shape / Icon / Card / Button / Width / Radius / Smoothing / Requested {value}% · available {value}% / Ordinary / Smoothed
+Draft controls and labels: Draft copy · click any paragraph or heading to edit. Changes are saved in this browser only. / Export drafts / Shape / Icon / Card / Button / Width / Radius / Smoothing / Requested {value}% · available {value}% / Ordinary / Smoothed
 
 ## photos.html
 

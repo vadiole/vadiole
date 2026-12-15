@@ -34,46 +34,28 @@
 
         <p contenteditable="true" data-draft="difference-intro">The difference is easiest to see where a straight edge starts to bend. Compare the outlines, then look at the same corners on the phone.</p>
         <figure class="comparison" data-comparing>
-            <div class="comparison-controls">
-                <div class="comparison-action">
+            <figcaption class="comparison-header">
+                <span class="comparison-title" contenteditable="true" data-draft="difference-demo-title">Smoothed corners</span>
+                <span class="comparison-action">
                     <button type="button" class="compare" aria-controls="comparison-corner" aria-keyshortcuts="S" aria-describedby="compare-shortcut"><span class="compare-label"><span class="compare-verb">hide</span><span class="compare-object"> difference</span></span><kbd aria-hidden="true">S</kbd></button>
                     <span class="compare-tooltip" id="compare-shortcut" role="tooltip">press S to toggle</span>
-                </div>
-            </div>
+                </span>
+            </figcaption>
             <div class="comparison-stage">
-            <svg id="comparison-corner" viewBox="0 -24 648 456" role="img" tabindex="0" aria-label="A large squircle and a simplified phone home screen, with ordinary rounded corners behind the smoothed shapes for comparison." aria-describedby="comparison-lens-help">
+            <svg id="comparison-corner" viewBox="0 0 752 324" role="img" tabindex="0" aria-label="The upper part of a large squircle, with an ordinary rounded corner behind the smoothed shape for comparison." aria-describedby="comparison-lens-help">
                 <defs>
-                    <pattern id="comparison-grid" width="12" height="12" patternUnits="userSpaceOnUse">
-                        <path d="M12 0H0V12" class="grid-minor"/>
+                    <pattern id="comparison-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                        <path d="M15 0H0V15" class="grid-minor"/>
                     </pattern>
                     <pattern id="comparison-grid-major" width="60" height="60" patternUnits="userSpaceOnUse">
                         <rect width="60" height="60" fill="url(#comparison-grid)"/>
                         <path d="M60 0H0V60" class="grid-major"/>
                     </pattern>
-                    <linearGradient id="comparison-grid-fade-x">
-                        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                        <stop offset="12%" stop-color="#fff"/>
-                        <stop offset="88%" stop-color="#fff"/>
-                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-                    </linearGradient>
-                    <linearGradient id="comparison-grid-fade-y" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                        <stop offset="12%" stop-color="#fff"/>
-                        <stop offset="88%" stop-color="#fff"/>
-                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-                    </linearGradient>
-                    <mask id="comparison-grid-mask-x">
-                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-fade-x)"/>
-                    </mask>
-                    <mask id="comparison-grid-mask">
-                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-fade-y)" mask="url(#comparison-grid-mask-x)"/>
-                    </mask>
                 </defs>
                 <g id="comparison-scene">
-                    <g mask="url(#comparison-grid-mask)">
-                        <rect y="-24" width="648" height="456" fill="url(#comparison-grid-major)"/>
-                    </g>
+                    <rect class="comparison-grid" width="752" height="324" fill="url(#comparison-grid-major)"/>
                     <g class="comparison-shapes"/>
+                    <path class="grid-major comparison-grid-bottom" d="M0 324H752"/>
                 </g>
             </svg>
             </div>
@@ -97,7 +79,6 @@
                     <input id="smoothing" type="range" min="0" max="1" step="0.01">
                 </div>
             </div>
-            <div class="control"><label for="edge-position">Point along edge</label><output for="edge-position">50%</output><input id="edge-position" type="range" min="0" max="100" value="50"></div>
         </figure>
 
         <p contenteditable data-draft="0" role="textbox" aria-label="Description and explanation of controls" aria-multiline="true">Drag the radius handle to change the size of the corner. Use the smoothing slider to change how it meets the straight edge.</p>
@@ -125,7 +106,6 @@
             </div>
         </figure>
 
-        <div class="control light-control" hidden><label for="light-position">Light position</label><output for="light-position">0°</output><input id="light-position" type="range" min="-60" max="60" value="0"></div>
         <p contenteditable="true" data-draft="light-help">Move the light with the slider, or drag the slab to inspect it from another angle.</p>
         </section>
 
