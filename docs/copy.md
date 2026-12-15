@@ -33,6 +33,8 @@ phone lock timer
 [bugged](https://play.google.com/store/apps/details?id=vadiole.bugged)
 link cleaner
 
+On desktop, hovering a project shows its app screenshot; hovering the screenshot shows: Google Play ↗
+
 Connections
 
 You can find my code on [github](https://github.com/vadiole), follow me on [twitter](https://x.com/vadiole_), and write me at [xdmitree@gmail.com](mailto:xdmitree@gmail.com).
