@@ -11,10 +11,10 @@ Dimitri
 
 I love to build high-quality experiences for humans.
 
-Currently, I live in Kraków, Poland, and take [photos](/photos) with my Fujifilm X-M5.
+Currently, I live in Poland, and take [photos](/photos) with my Fujifilm X-M5.
 
 Previously, I developed the design system and workout experiences at [BetterMe](https://betterme.world/products).\
-Now taking a break from work.
+Now making small apps on my own, and looking for a team to make big ones with.
 
 Projects
 
