@@ -15,7 +15,7 @@ It's a selection of things the user values and cares about: projects, ideas, and
 - A centered paper sheet on a slightly darker background, framed by dashed lines that run to the window edges. On phones, no frame and one color.
 - Warm paper colors in light and dark, kept as tokens in `index.css`; no pure white or black.
 - Every new element or style must be approved by the user.
-- Links inline with text.
+- Links inline with text; lists of links as rows, like Projects.
 - Mobile is as important as desktop.
 - No layout shifts.
 

@@ -183,22 +183,22 @@ a[href^="mailto:"] {
 
 .item > span:not(.preview) {
     display: block;
+    overflow-wrap: anywhere;
 }
 
 .item .note {
     color: var(--muted);
+    text-wrap: pretty;
 }
 
 .links {
     margin-top: var(--space-21);
 }
 
-.links p,
 .people-list p {
     margin: 0;
 }
 
-.links p a,
 .people-list a {
     display: inline-block;
     max-width: calc(100% + 2 * var(--space-1));
@@ -220,7 +220,6 @@ a[href^="mailto:"] {
         margin-top: var(--space-14);
     }
 
-    .links p + p,
     .people-list p + p {
         margin-top: var(--space-1);
     }
@@ -253,16 +252,16 @@ a[href^="mailto:"] {
         position: relative;
     }
 
-    .projects .item {
+    .item {
         display: grid;
         grid-template-columns: 1fr auto;
     }
 
-    .projects .item > span {
+    .item > span:not(.preview) {
         grid-column: 1;
     }
 
-    .projects .item::after {
+    .item::after {
         content: "↗";
         grid-column: 2;
         grid-row: 1 / 3;
@@ -273,8 +272,14 @@ a[href^="mailto:"] {
 
     .projects:not(:has(.item.active)) .item:hover::after,
     .projects .item.active::after,
-    .projects:not(:has(.item.active)) .item:focus-visible::after {
+    .projects:not(:has(.item.active)) .item:focus-visible::after,
+    .links .item:hover::after,
+    .links .item:focus-visible::after {
         opacity: 1;
+    }
+
+    .item[href^="/"]::after {
+        rotate: 45deg;
     }
 
     .preview-js .projects:has(.item.active) .item:not(.active):hover {

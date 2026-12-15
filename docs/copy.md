@@ -41,11 +41,10 @@ You can find my code on [github](https://github.com/vadiole), follow me on [twit
 
 Things I like
 
-[vadiole.me/people](https://vadiole.me/people) – personal websites I recommend
+[github.com/vadiole/skills](https://github.com/vadiole/skills) – my agent skills for android apps
+[github.com/emilkowalski/skills](https://github.com/emilkowalski/skills) – agent skills for UI
 [everynoise.com](https://everynoise.com/) – the best place to discover new music
-[interfaces.rauno.me](https://interfaces.rauno.me/) – guidelines for good UI
-[github.com/emilkowalski/skills](https://github.com/emilkowalski/skills) – skills to build better UI with agents
-[github.com/vadiole/skills](https://github.com/vadiole/skills) – my skills to build higher-quality android apps
+[vadiole.me/people](https://vadiole.me/people) – personal websites I recommend
 
 ## people.html
 
