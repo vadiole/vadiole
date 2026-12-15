@@ -225,3 +225,57 @@ a[href^="mailto:"] {
         margin-top: var(--space-1);
     }
 }
+
+.preview {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 800px) {
+    .projects {
+        position: relative;
+    }
+
+    .preview {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 216px;
+        translate: 0 -50%;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .preview img {
+        display: block;
+        width: 216px;
+        height: 468px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 1.5rem;
+        box-shadow: 0 0 0 1px var(--rail);
+    }
+
+    :root:not(.preview-js) .item:hover .preview,
+    .item.active .preview,
+    .item:focus-visible .preview {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .preview-js .projects .item:not(.active):hover {
+        background: none;
+    }
+
+    .projects .item.active {
+        background: var(--hover);
+    }
+
+    @media (min-width: 1360px) {
+        .preview {
+            right: calc(100% + var(--space-5) + var(--space-5));
+        }
+    }
+}

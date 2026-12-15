@@ -6,7 +6,7 @@
     <meta name="description" content="I love to build high-quality experiences for humans.">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1a18">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" data-scheme="dark" content="#1b1a18">
     <meta property="og:title" content="Dimitri @vadiole">
     <meta property="og:description" content="I love to build high-quality experiences for humans.">
     <meta property="og:type" content="website">
@@ -26,13 +26,13 @@
         <p>I love to build high-quality experiences for humans.</p>
         <p>Currently, I live in <span class="location">Kraków, <span class="poland">Poland</span></span>, and take <a href="/photos">photos</a> with my Fujifilm X-M5.</p>
         <p>Previously, I developed the design system and workout experiences at <a href="https://betterme.world/products" target="_blank" rel="noopener noreferrer">BetterMe</a>.<br>Now taking a break from work.</p>
-        <section>
+        <section class="projects">
             <h2>Projects</h2>
-            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.unicode" target="_blank" rel="noopener noreferrer"><span>unicode</span><span class="note">character and emoji explorer</span></a>
-            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.tremor" target="_blank" rel="noopener noreferrer"><span>tremor</span><span class="note">haptic tester for android</span></a>
-            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.boing" target="_blank" rel="noopener noreferrer"><span>boing</span><span class="note">realistic fidget ball</span></a>
-            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.coma" target="_blank" rel="noopener noreferrer"><span>coma</span><span class="note">phone lock timer</span></a>
-            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.bugged" target="_blank" rel="noopener noreferrer"><span>bugged</span><span class="note">link cleaner</span></a>
+            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.unicode" target="_blank" rel="noopener noreferrer"><span>unicode</span><span class="note">character and emoji explorer</span><picture class="preview"><source srcset="project/unicode-dark.avif" type="image/avif" media="(prefers-color-scheme: dark)" data-scheme="dark"><source srcset="project/unicode-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" data-scheme="dark"><source srcset="project/unicode.avif" type="image/avif"><img src="project/unicode.webp" alt="" width="216" height="468" loading="lazy" decoding="async"></picture></a>
+            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.tremor" target="_blank" rel="noopener noreferrer"><span>tremor</span><span class="note">haptic tester for android</span><picture class="preview"><source srcset="project/tremor.avif" type="image/avif"><img src="project/tremor.webp" alt="" width="216" height="468" loading="lazy" decoding="async"></picture></a>
+            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.boing" target="_blank" rel="noopener noreferrer"><span>boing</span><span class="note">realistic fidget ball</span><picture class="preview"><source srcset="project/boing.avif" type="image/avif"><img src="project/boing.webp" alt="" width="216" height="468" loading="lazy" decoding="async"></picture></a>
+            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.coma" target="_blank" rel="noopener noreferrer"><span>coma</span><span class="note">phone lock timer</span><picture class="preview"><source srcset="project/coma.avif" type="image/avif"><img src="project/coma.webp" alt="" width="216" height="468" loading="lazy" decoding="async"></picture></a>
+            <a class="item" href="https://play.google.com/store/apps/details?id=vadiole.bugged" target="_blank" rel="noopener noreferrer"><span>bugged</span><span class="note">link cleaner</span><picture class="preview"><source srcset="project/bugged.avif" type="image/avif"><img src="project/bugged.webp" alt="" width="216" height="468" loading="lazy" decoding="async"></picture></a>
         </section>
         <section>
             <h2>Connections</h2>
@@ -53,5 +53,6 @@
             document.querySelectorAll('a[href*="play.google.com"]').forEach(a => a.removeAttribute('target'));
         }
     </script>
+    <script src="project-preview.js"></script>
 </body>
 </html>
