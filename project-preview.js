@@ -23,8 +23,8 @@ if (projects) {
             const r = preview.getBoundingClientRect();
             const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
             const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-            preview.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
-            preview.style.setProperty("--rx", ((y - 0.5) * -8).toFixed(2) + "deg");
+            preview.style.setProperty("--ry", ((x - 0.5) * 2).toFixed(2) + "deg");
+            preview.style.setProperty("--rx", ((y - 0.5) * -2).toFixed(2) + "deg");
         });
         preview.addEventListener("pointerleave", () => {
             preview.style.removeProperty("--ry");
