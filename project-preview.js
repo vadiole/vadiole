@@ -58,6 +58,7 @@ if (projects) {
     let speed = Infinity;
 
     let awaiting = null;
+    let typed = null;
     const ready = item => {
         const img = item.querySelector(".preview img");
         return img.complete && img.naturalWidth > 0;
@@ -130,6 +131,10 @@ if (projects) {
         if (z.right < row.left) z.right = row.left;
         return z;
     };
+    const near = p => {
+        const z = zone(active);
+        return p.x >= z.left && p.x <= z.right && p.y >= z.top && p.y <= z.bottom;
+    };
     const isAiming = p => !!active && !!anchor && towards(p, anchor, zone(active));
     const isReturning = p => !!active && !!exit && towards(p, exit, active.getBoundingClientRect());
 
@@ -145,6 +150,10 @@ if (projects) {
     document.addEventListener("pointermove", e => {
         if (e.pointerType !== "mouse" || !canPreview.matches) return;
         const p = { x: e.clientX, y: e.clientY };
+        if (typed) {
+            if (Math.hypot(p.x - typed.x, p.y - typed.y) < 2) return;
+            typed = null;
+        }
         const item = e.target.closest(".projects .item");
         const now = performance.now();
         if (!last || now - last.t > 100) {
@@ -164,7 +173,7 @@ if (projects) {
                     anchor = p;
                     exit = null;
                 }
-            } else if (isAiming(p) || isReturning(p)) {
+            } else if (isAiming(p) || isReturning(p) || near(p)) {
                 wait(item, AIM);
             } else if (!item && onBridge(p)) {
                 cancel();
@@ -184,6 +193,18 @@ if (projects) {
             return;
         }
         if (item !== pending || !timer) wait(item, REST);
+    });
+
+    projects.addEventListener("focusin", e => {
+        const item = e.target.closest(".item");
+        if (!canPreview.matches || !item?.matches(":focus-visible")) return;
+        cancel();
+        show(item);
+        typed = last ?? { x: -1, y: -1 };
+    });
+
+    projects.addEventListener("focusout", e => {
+        if (active === e.target.closest(".item") && !active.matches(":hover")) show(null);
     });
 
     document.documentElement.addEventListener("pointerleave", () => {

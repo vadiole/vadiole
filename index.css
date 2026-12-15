@@ -181,7 +181,7 @@ a[href^="mailto:"] {
     background: var(--hover);
 }
 
-.item span {
+.item > span:not(.preview) {
     display: block;
 }
 
@@ -272,7 +272,8 @@ a[href^="mailto:"] {
     }
 
     .projects:not(:has(.item.active)) .item:hover::after,
-    .projects .item.active::after {
+    .projects .item.active::after,
+    .projects:not(:has(.item.active)) .item:focus-visible::after {
         opacity: 1;
     }
 
@@ -303,7 +304,7 @@ a[href^="mailto:"] {
 
     :root:not(.preview-js) .item:hover .preview,
     .item.active .preview,
-    .item:focus-visible .preview {
+    .projects:not(:has(.item.active)) .item:focus-visible .preview {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
@@ -337,7 +338,7 @@ a[href^="mailto:"] {
     .preview::before {
         content: "";
         position: absolute;
-        inset: calc(-2 * var(--space-2));
+        inset: 0 calc(-2 * var(--space-2)) 0 0;
     }
 
     .ring {
@@ -408,6 +409,10 @@ a[href^="mailto:"] {
         }
     }
 
+    .chip::before {
+        content: "Google Play ↗";
+    }
+
     .chip {
         position: absolute;
         top: calc(100% + 14px);
@@ -465,6 +470,7 @@ a[href^="mailto:"] {
         }
 
         .preview::before {
+            inset: calc(-2 * var(--space-2));
             right: calc(var(--space-2) - var(--space-5) - var(--space-5));
         }
     }
