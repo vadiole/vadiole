@@ -203,4 +203,4 @@ Clear app storage or uninstall Effortless to delete local settings and dictionar
 
 When enabled, Firebase Analytics receives usage events, device information, identifiers and approximate location to help improve the app. Google Play processes purchases and provides your purchase status.
 
-For privacy questions or deletion requests, write to [contact@vadiole.me](mailto:contact@vadiole.me).
+For privacy questions, write to [contact@vadiole.me](mailto:contact@vadiole.me).
