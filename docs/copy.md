@@ -187,3 +187,20 @@ To lock the screen, the app uses Android's device admin. You can turn it off in 
 The app stores your settings, widgets and locks. Clear the app's storage or uninstall it to remove them.
 
 For privacy questions, write to [coma@vadiole.me](mailto:coma@vadiole.me).
+
+## effortless/privacy-policy.html
+
+title: Dimitri / effortless / privacy policy
+description: Privacy policy for Effortless.
+og:title: Dimitri / effortless / privacy policy
+og:description: Privacy policy for Effortless.
+
+[Dimitri](/) / effortless / privacy policy
+
+effortless by [vadiole](https://play.google.com/store/apps/dev?id=4763171503902347202) turns speech into text on your phone. It uses the microphone to hear you and Android’s Accessibility service to read the active text field and insert your words. The app you dictate into receives the text.
+
+Clear app storage or uninstall Effortless to delete local settings and dictionary entries.
+
+When enabled, Firebase Analytics receives usage events, device information, identifiers and approximate location to help improve the app. Google Play processes purchases and provides your purchase status.
+
+For privacy questions or deletion requests, write to [contact@vadiole.me](mailto:contact@vadiole.me).
